@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>اختبار 2</title>
+</head>
+<body>
+<h2>اختبار 2</h2>
+<div id="out">بيحمّل...</div>
+<script src="salek-lang.js"></script>
+<script>
+try {
+  var out = document.getElementById("out");
+  var t = "";
+  t += "SalekLang موجود؟ " + (typeof SalekLang) + "<br>";
+  t += "SALEK_COUNTRIES_TR موجود؟ " + (typeof SALEK_COUNTRIES_TR) + "<br>";
+  if (typeof SalekLang !== "undefined") {
+    t += "عدد الدول: " + SalekLang.count() + "<br>";
+    t += "مصر: " + SalekLang.getName("EG", "ar") + "<br>";
+  }
+  out.innerHTML = t;
+} catch(e) {
+  document.getElementById("out").innerHTML = "خطأ: " + e.message;
+}
+</script>
+</body>
+</html>
