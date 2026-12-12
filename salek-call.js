@@ -1,0 +1,205 @@
+var SALEK_SERIAL = 0;
+var SALEK_TYPES = {};
+var SALEK_USED_PREFIX = {};
+var SALEK_ORIGINALS = {};
+function nextPrefix() {
+var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+for (var i = 0; i < letters.length; i++) {
+var p = letters[i];  
+if (!SALEK_USED_PREFIX[p]) return p;
+}
+for (var a = 0; a < letters.length; a++) {
+for (var b = 0; b < letters.length; b++) {
+  var p2 = letters[a] + letters[b];
+  if (!SALEK_USED_PREFIX[p2]) return p2;
+}
+}
+for (var a2 = 0; a2 < letters.length; a2++) {
+  for (var b2 = 0; b2 < letters.length; b2++) {
+    for (var c = 0; c < letters.length; c++) {
+var p3 = letters[a2] + letters[b2] + letters[c];    
+if (!SALEK_USED_PREFIX[p3]) return p3;
+}
+}
+}
+return "ZZZ";
+}
+function setOriginal(name, spec, typeName) {
+  if (!typeName) typeName = name;
+if (!SALEK_TYPES[typeName]) {
+  var prefix = nextPrefix();
+  SALEK_USED_PREFIX[prefix] = 1;
+  SALEK_TYPES[typeName] = { prefix: prefix, count: 0 };
+}
+SALEK_TYPES[typeName].count = SALEK_TYPES[typeName].count + 1;
+SALEK_SERIAL = SALEK_SERIAL + 1;
+var typeNum = SALEK_TYPES[typeName].count;
+var code = SALEK_TYPES[typeName].prefix + typeNum;
+SALEK_ORIGINALS[name] = {
+  name: name,
+  type: typeName,
+  serial: SALEK_SERIAL,
+  code: code,
+  prefix: prefix,
+  typeNum: typeNum,spec: spec || {},
+};  
+return SALEK_ORIGINALS[name];
+}
+// salek-call.js
+// call system - full spec copy - from and to - map
+
+var SALEK_CALLS = [];
+var SALEK_CALL_COUNT = {};
+
+function getLang() {
+  if (typeof currentLang !== "undefined" && currentLang && currentLang.code) return currentLang.code;
+  return "ar";
+}
+// استدعاء اصل - نسخة بنفس المواصفات
+// rabt(from, to, fein)
+// from = where it comes from
+// to = where it goes to
+// fein = front / back / inside
+function callOriginal(name, toPlace) {
+    var orig = SALEK_ORIGINALS[String(name).trim()];
+   if (!orig) return null;  
+     SALEK_CALL_COUNT[name] = (SALEK_CALL_COUNT[name] || 0) + 1;
+       var copy = Object.assign({}, orig);
+         copy.callNo = SALEK_CALL_COUNT[name];
+           copy.toPlace = toPlace || "";
+  copy.isCopy = 1;
+  SALEK_CALLS.push(copy);
+  return copy;
+}
+function rabt(from, to, fein) {
+  from = String(from).trim();
+  to = String(to).trim();
+  fein = String(fein || "inside").trim();
+  SALEK_CALL_COUNT[from] = (SALEK_CALL_COUNT[from] || 0) + 1;  
+  var calledNum = SALEK_CALL_COUNT[from];
+  var o = SALEK_ORIGINALS[from];
+  if (!o) return null;  
+   var s = o.spec || {};
+  var spec = {
+    w: s.w,
+    h: s.h,
+    area: s.area,
+    counter: s.counter,
+    gps: s.gps,
+    lang: getLang(),
+    mapMode: s.mapMode,
+    mapUse: s.mapUse,
+    liveTrack: s.liveTrack,
+    fixedPlace: s.fixedPlace,
+    pickFrom: s.pickFrom,
+    dropTo: s.dropTo,
+    places: s.places
+  };
+  var row = {
+    mosalsal: SALEK_CALLS.length + 1,
+    from: from,
+    to: to,
+    min: from,
+    ela: to,
+    fein: fein,
+    no3: "called " + calledNum,
+    calledNum: calledNum,
+    halah: "linked",
+    spec: spec
+  };
+  SALEK_CALLS.push(row);
+  return row;
+}
+
+function fak(from, to) {
+  from = String(from).trim();
+  to = String(to).trim();
+  var target = null;
+  for (var i = SALEK_CALLS.length - 1; i >= 0; i--) {
+    if (SALEK_CALLS[i].from === from && SALEK_CALLS[i].to === to && SALEK_CALLS[i].halah === "linked") {
+      target = SALEK_CALLS[i];
+      break;
+    }
+  }
+  if (!target) return null;
+  target.halah = "unlinked";
+  var left = [];
+  for (var k = 0; k < SALEK_CALLS.length; k++) {
+    if (SALEK_CALLS[k].from === from && SALEK_CALLS[k].halah === "linked") left.push(SALEK_CALLS[k]);
+  }
+  left.sort(function(a, b) { return a.calledNum - b.calledNum; });
+  for (var t = 0; t < left.length; t++) {
+    left[t].calledNum = t + 1;
+    left[t].no3 = "called " + (t + 1);
+  }
+  SALEK_CALL_COUNT[from] = left.length;
+  return target;
+}
+
+function onLangChange(newLang) {
+  for (var i = 0; i < SALEK_CALLS.length; i++) {
+    if (SALEK_CALLS[i].spec) SALEK_CALLS[i].spec.lang = newLang;
+  }
+}
+
+function getCalls() {
+  return SALEK_CALLS;
+}
+
+// MAP - one original, three uses
+// mapMode 1 = fixed place known, ask 1 place only
+// mapMode 2 = no fixed place, ask 2 places
+function setMapMode(mode, fixedPlace) {
+  var list = getCalls();
+  for (var i = list.length - 1; i >= 0; i--) {
+    if (list[i].from === "MAP" && list[i].halah === "linked") {
+      list[i].spec.mapMode = mode;
+      list[i].spec.fixedPlace = fixedPlace || "";
+      if (mode === 1) list[i].spec.places = 1;
+      if (mode === 2) list[i].spec.places = 2;
+      return list[i];
+    }
+  }
+  return null;
+}
+
+// mapUse = pick1 / pick2 / track
+function setMapUse(mode) {
+  var list = getCalls();
+  for (var i = list.length - 1; i >= 0; i--) {
+    if (list[i].from === "MAP" && list[i].halah === "linked") {
+      list[i].spec.mapUse = mode;
+      return list[i];
+    }
+  }
+  return null;
+}
+
+// pickFrom = bring from, dropTo = deliver to
+// driver brings, client only picks
+function setPickDrop(fromPlace, toPlace) {
+  var list = getCalls();
+  for (var i = list.length - 1; i >= 0; i--) {
+    if (list[i].from === "MAP" && list[i].halah === "linked") {
+      list[i].spec.pickFrom = fromPlace;
+      list[i].spec.dropTo = toPlace;
+      if (fromPlace === toPlace) list[i].spec.places = 1;
+      else list[i].spec.places = 2;
+      return list[i];
+    }
+  }
+  return null;
+}
+
+// liveTrack 1 = on, 0 = off
+function setLiveTrack(onOff) {
+  var list = getCalls();
+  for (var i = list.length - 1; i >= 0; i--) {
+    if (list[i].from === "MAP" && list[i].halah === "linked") {
+      list[i].spec.liveTrack = onOff;
+      list[i].spec.gps = 1;
+      return list[i];
+    }
+  }
+  return null;
+}

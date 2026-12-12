@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>T1</title>
+</head>
+<body>
+
+<label>FROM</label>
+<select id="fromSel"></select>
+
+<label>TO</label>
+<select id="toSel"></select>
+
+<label>FEIN</label>
+<select id="feinSel">
+  <option value="front">front</option>
+  <option value="back">back</option>
+  <option value="inside">inside</option>
+</select>
+
+<button id="linkBtn" onclick="doLink()">link</button>
+
+<script src="salek-call.js"></script>
+<script>
+setOriginal("A1", { w: 360, h: 640 });
+setOriginal("Kk1", { w: 100, h: 40 });
+setOriginal("Kl2", { w: 100, h: 40 });
+setOriginal("Kt3", { w: 100, h: 40 });
+setOriginal("MY_ACCOUNT", { w: 360, h: 640 });
+setOriginal("SETTINGS", { w: 360, h: 640 });
+setOriginal("MY_ADDRESSES", { w: 360, h: 640 });
+setOriginal("MY_TEAM", { w: 360, h: 640 });
+setOriginal("WALLET_SCREEN", { w: 360, h: 640 });
+setOriginal("CART_SCREEN", { w: 360, h: 640 });
+setOriginal("ORDERS_SCREEN", { w: 360, h: 640 });
+setOriginal("FORGOT_PASSWORD", { w: 360, h: 640 });
+setOriginal("TERMS_SCREEN", { w: 360, h: 640 });
+setOriginal("DASHBOARD", { w: 1200, h: 800 });
+setOriginal("R01_CLIENT", { w: 360, h: 640 });
+setOriginal("R02_ADVERTISE_NEED", { w: 360, h: 640 });
+setOriginal("R03_DRIVER", { w: 360, h: 640 });
+setOriginal("R04_BIKE", { w: 360, h: 640 });
+setOriginal("R05_RESTAURANT", { w: 360, h: 640 });
+setOriginal("R06_CAFE", { w: 360, h: 640 });
+setOriginal("R07_SHOP", { w: 360, h: 640 });
+setOriginal("R08_CRAFTSMAN", { w: 360, h: 640 });
+setOriginal("R09_WINCH_FIXED", { w: 360, h: 640 });
+setOriginal("R10_WINCH_MOBILE", { w: 360, h: 640 });
+setOriginal("R11_TUKTUK", { w: 360, h: 640 });
+setOriginal("R12_TRICYCLE", { w: 360, h: 640 });
+setOriginal("R13_LIGHT_TRANSPORT", { w: 360, h: 640 });
+setOriginal("R14_BOX_TRUCK", { w: 360, h: 640 });
+setOriginal("R15_SOIL_LOADER", { w: 360, h: 640 });
+setOriginal("R16_PLUMBER", { w: 360, h: 640 });
+setOriginal("R17_ELECTRICIAN", { w: 360, h: 640 });
+setOriginal("R18_CARPENTER", { w: 360, h: 640 });
+setOriginal("R19_AC_TECH", { w: 360, h: 640 });
+setOriginal("R20_SHOE_STORE", { w: 360, h: 640 });
+setOriginal("R21_LEGUMES", { w: 360, h: 640 });
+setOriginal("R22_PHARMACY", { w: 360, h: 640 });
+setOriginal("R23_DELEGATE", { w: 360, h: 640 });
+setOriginal("R24_INFLUENCER", { w: 360, h: 640 });
+setOriginal("R25_GUEST", { w: 360, h: 640 });
+setOriginal("R26_WORK_TEAM", { w: 360, h: 640 });
+setOriginal("R27_INVITE_TEAM", { w: 360, h: 640 });
+setOriginal("R28_ADMIN", { w: 360, h: 640 });
+setOriginal("PHONE", { w: 300, h: 50, counter: 1 });
+setOriginal("PASSWORD", { w: 300, h: 50 });
+setOriginal("SECURITY_NUM", { w: 300, h: 50 });
+setOriginal("CODE_CELL", { w: 50, h: 50, counter: 1 });
+setOriginal("OTP_CODE", { w: 300, h: 50, counter: 1 });
+setOriginal("BUTTON", { w: 120, h: 40 });
+setOriginal("FIELD", { w: 300, h: 50 });
+setOriginal("LABEL", { w: 200, h: 30 });
+setOriginal("MAP", { w: 360, h: 300, gps: 1 });
+setOriginal("COUNTER", { w: 50, h: 20, counter: 1 });
+setOriginal("GPS", { w: 40, h: 40, gps: 1 });
+setOriginal("FLAG", { w: 40, h: 30 });
+setOriginal("COUNTRY_CODE", { w: 80, h: 50 });
+setOriginal("LANG_BTN", { w: 120, h: 40 });
+setOriginal("TERMS_CHECK", { w: 30, h: 30 });
+setOriginal("FORGOT_LINK", { w: 150, h: 30 });
+setOriginal("CREATE_ACCOUNT", { w: 150, h: 30 });
+setOriginal("LOGO", { w: 120, h: 120 });
+setOriginal("PROFILE_IMG", { w: 100, h: 100 });
+setOriginal("PHOTO_UPLOAD", { w: 300, h: 100 });
+setOriginal("ID_PHOTO", { w: 300, h: 100 });
+setOriginal("LICENSE_FIELD", { w: 300, h: 50 });
+setOriginal("NAME_FIELD", { w: 300, h: 50 });
+setOriginal("ADDRESS_FIELD", { w: 300, h: 50 });
+setOriginal("HOME_BTN", { w: 80, h: 40 });
+setOriginal("WORK_BTN", { w: 80, h: 40 });
+setOriginal("OTHER_BTN", { w: 80, h: 40 });
+setOriginal("WALLET_NUM", { w: 200, h: 40 });
+setOriginal("BALANCE", { w: 200, h: 40 });
+setOriginal("TEAM_EARNINGS", { w: 200, h: 40 });
+setOriginal("REFERRAL_LINK", { w: 300, h: 40 });
+setOriginal("SHARE_BTN", { w: 120, h: 40 });
+setOriginal("FAV_HEART", { w: 40, h: 40 });
+setOriginal("CART_BTN", { w: 80, h: 40 });
+setOriginal("BACK_BTN", { w: 40, h: 40 });
+setOriginal("SEARCH_FIELD", { w: 300, h: 50 });
+setOriginal("OFFER_CARD", { w: 300, h: 120 });
+setOriginal("PRODUCT_CARD", { w: 300, h: 120 });
+setOriginal("ORDER_CARD", { w: 300, h: 120 });
+setOriginal("PIN", { w: 30, h: 40, gps: 1 });
+setOriginal("LIVE_TRACK", { w: 360, h: 300, gps: 1, liveTrack: 1 });
+setOriginal("PICK_PLACE", { w: 300, h: 50 });
+setOriginal("DROP_PLACE", { w: 300, h: 50 });
+
+function buildLists() {
+  var fromSel = document.getElementById("fromSel");
+  var toSel = document.getElementById("toSel");
+  fromSel.innerHTML = "";
+  toSel.innerHTML = "";
+  for (var name in SALEK_ORIGINALS) {
+    var o = SALEK_ORIGINALS[name];
+    var opt1 = document.createElement("option");
+    opt1.value = name;
+    opt1.text = o.code + " - " + name;
+    fromSel.appendChild(opt1);
+    var opt2 = document.createElement("option");
+    opt2.value = name;
+    opt2.text = o.code + " - " + name;
+    toSel.appendChild(opt2);
+  }
+}
+buildLists();
+
+function doLink() {
+  var from = document.getElementById("fromSel").value;
+  var to = document.getElementById("toSel").value;
+  var fein = document.getElementById("feinSel").value;
+  var row = fak(from, to);
+  if (!row) row = rabt(from, to, fein);
+  var btn = document.getElementById("linkBtn");
+  if (row && row.halah === "linked") {
+    btn.style.background = "green";
+    btn.innerText = "linked";
+  } else {
+    btn.style.background = "red";
+    btn.innerText = "unlinked";
+  }
+  return row;
+}
+</script>
+
+</body>
+</html>
