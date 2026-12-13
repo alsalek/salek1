@@ -1,0 +1,321 @@
+<!-- A1.html - A1 - Login - شاشة الدخول - لوحدها -->
+<!-- الشكل جوه A1 - مفيش style.css خلاص -->
+<!-- الألوان بس في COLORS.css -->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A1 - Login</title>
+<link rel="stylesheet" href="COLORS.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f172a;color:#fff;font-family:Arial;direction:rtl}
+#wrap{max-width:420px;margin:0 auto;padding:16px}
+#A1-0{text-align:center;font-size:32px;font-weight:900;letter-spacing:2px;padding:14px 0 6px}
+#A1-1{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:14px}
+#langBtn{background:#22c55e;color:#000;border:0;padding:10px 16px;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer}
+#topFlag{font-size:22px}
+#topName{font-size:15px;color:#94a3b8}
+#A1-5{background:#1e293b;border-radius:14px;padding:12px;margin-bottom:10px}
+.phone-row{display:flex;gap:8px;align-items:center}
+#codeFlag{font-size:22px}
+#codeTxt{font-size:18px;font-weight:800}
+#codeName{font-size:13px;color:#94a3b8}
+#phoneInput{flex:1;background:#fff;color:#000;border:0;border-radius:10px;padding:12px;font-size:18px;text-align:left;direction:ltr}
+.a1-counter{font-size:13px;color:#ff5252;margin-top:6px;text-align:left}
+.a1-counter.ok{color:#22c55e}
+#A1-6{background:#1e293b;border-radius:14px;padding:12px;display:flex;gap:6px;align-items:center;justify-content:center;margin-bottom:10px}
+.a1-pass-box{width:42px;height:48px;text-align:center;font-size:22px;background:#fff;color:#000;border:0;border-radius:10px}
+#showPass{background:#22c55e;color:#000;border:0;padding:10px 12px;border-radius:10px;font-weight:800;cursor:pointer}
+.greenBtn{background:#22c55e;color:#000;border:0;width:100%;padding:13px;border-radius:14px;font-size:18px;font-weight:900;cursor:pointer;margin-bottom:10px}
+#A1-8{background:#22c55e;color:#000;border:0;width:100%;padding:13px;border-radius:14px;font-size:18px;font-weight:900;cursor:pointer;margin-bottom:10px}
+#forgotBox{background:#1e293b;border-radius:14px;padding:12px;margin-bottom:10px}
+#fPhoneSlot input{width:100%;background:#fff;color:#000;border:0;border-radius:10px;padding:12px;font-size:18px;direction:ltr;text-align:left}
+#fSec{width:100%;background:#fff;color:#000;border:0;border-radius:10px;padding:12px;font-size:17px;margin-top:8px;text-align:center}
+#forgotBox button{margin-top:8px}
+.f-code-box,.f-new-box{width:42px;height:48px;text-align:center;font-size:22px;background:#fff;color:#000;border:0;border-radius:10px}
+#forgotStep2,#forgotStep3{display:flex;gap:6px;justify-content:center;margin-top:10px}
+#A1-3{background:#1e293b;border-radius:14px;padding:12px;font-size:14px;color:#94a3b8;cursor:pointer;margin-bottom:10px;text-align:center}
+#A1-4{display:flex;gap:8px;align-items:center;justify-content:center;font-size:16px;margin-bottom:12px}
+#A1-4 input{width:20px;height:20px}
+#sheet,#termsSheet{display:none;position:fixed;inset:0;background:#0f172a;z-index:99;padding:16px;overflow:auto}
+#sheet.open,#termsSheet.open{display:block}
+#sheetSearch{width:100%;padding:12px;border-radius:10px;border:0;font-size:16px;margin:10px 0}
+.a1-item{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #334155;cursor:pointer;background:#1e293b;border-radius:10px;margin-bottom:6px}
+#guestBox{background:#1e293b;border-radius:14px;padding:12px;margin-bottom:10px;text-align:center}
+</style>
+</head>
+<body>
+<div id="wrap">
+
+<!-- A1 - Logo -->
+<div id="A1-0">SALEK</div>
+
+<!-- A1-1 - Display -->
+<div id="A1-1">
+  <button id="langBtn" onclick="openList('B1')">عربى</button>
+  <div><span id="topFlag"></span> <span id="topName"></span></div>
+</div>
+
+<!-- A1-5 - Phone -->
+<div id="A1-5">
+  <div class="phone-row">
+    <span id="codeFlag"></span>
+    <span id="codeTxt"></span>
+    <span id="codeName"></span>
+    <button onclick="openList('B2')" data-i18n="code" style="background:#22c55e;border:0;padding:10px 14px;border-radius:10px;font-weight:800">الكود</button>
+    <input id="phoneInput" type="tel" inputmode="numeric">
+  </div>
+  <div id="phoneCounter" class="a1-counter" dir="ltr">0 / 10</div>
+</div>
+
+<!-- A1-6 - Password - 6 خانات -->
+<div id="A1-6">
+  <input class="a1-pass-box" type="password" inputmode="numeric">
+  <input class="a1-pass-box" type="password" inputmode="numeric">
+  <input class="a1-pass-box" type="password" inputmode="numeric">
+  <input class="a1-pass-box" type="password" inputmode="numeric">
+  <input class="a1-pass-box" type="password" inputmode="numeric">
+  <input class="a1-pass-box" type="password" inputmode="numeric">
+  <button id="showPass" data-i18n="show">إظهار</button>
+</div>
+
+<!-- A1-8 - Forgot -->
+<button id="A1-8" onclick="forgotPass()" data-i18n="forgot">نسيت الباسورد</button>
+<div id="forgotBox" style="display:none">
+  <div id="forgotStep1">
+    <div id="fPhoneSlot"></div>
+    <input id="fSec" type="tel" inputmode="numeric" maxlength="4" placeholder="رقم الأمان - 4 أرقام">
+    <button class="greenBtn" onclick="forgotSendCode()">إرسال الكود</button>
+  </div>
+  <div id="fCodeArea" style="display:none"><div id="fShowCode"></div></div>
+  <div id="forgotStep2" style="display:none">
+    <input class="f-code-box" type="tel" inputmode="numeric">
+    <input class="f-code-box" type="tel" inputmode="numeric">
+    <input class="f-code-box" type="tel" inputmode="numeric">
+    <input class="f-code-box" type="tel" inputmode="numeric">
+    <input class="f-code-box" type="tel" inputmode="numeric">
+    <input class="f-code-box" type="tel" inputmode="numeric">
+  </div>
+  <div id="forgotStep3" style="display:none">
+    <input class="f-new-box" type="password" inputmode="numeric">
+    <input class="f-new-box" type="password" inputmode="numeric">
+    <input class="f-new-box" type="password" inputmode="numeric">
+    <input class="f-new-box" type="password" inputmode="numeric">
+    <input class="f-new-box" type="password" inputmode="numeric">
+    <input class="f-new-box" type="password" inputmode="numeric">
+    <button class="greenBtn" onclick="forgotSave()">حفظ</button>
+  </div>
+</div>
+
+<!-- A1-3 - Terms -->
+<div id="A1-3" onclick="openTerms()"><span id="termsPreview"></span></div>
+
+<!-- A1-4 - Agree -->
+<label id="A1-4">
+  <input type="checkbox" id="A1_4_Check" onclick="A1_4_toggleAgree()">
+  <span data-i18n="agree">موافق على الشروط والأحكام</span>
+</label>
+
+<!-- A1-9 - NewAccount -->
+<button id="A1-9" class="greenBtn" onclick="openList('B3')" data-i18n="newAccount">إنشاء حساب جديد</button>
+
+<!-- A1-10 - Enter -->
+<button id="A1-10" class="greenBtn" onclick="loginBtnClick()" data-i18n="enter">دخول</button>
+
+<!-- A1-11 - Guest -->
+<button id="A1-11" class="greenBtn" onclick="enterAsGuest()" data-i18n="guest">دخول كضيف</button>
+<div id="guestBox" style="display:none">
+  <div id="guestTitle"></div>
+  <div id="guestMsg"></div>
+  <button class="greenBtn" onclick="enterGuestGo()">دخول</button>
+</div>
+
+</div>
+
+<!-- Sheet -->
+<div id="sheet">
+  <div id="sheetTitle"></div>
+  <input id="sheetSearch" oninput="renderList()">
+  <div id="sheetList"></div>
+  <button class="greenBtn" onclick="closeList()">إغلاق</button>
+</div>
+
+<!-- Terms Sheet -->
+<div id="termsSheet">
+  <div id="termsText"></div>
+  <button class="greenBtn" onclick="document.getElementById('termsSheet').classList.remove('open')">إغلاق</button>
+</div>
+
+<script src="B1.js"></script>
+<script src="B2.js"></script>
+<script src="B3.js"></script>
+<script src="B1_B2.js"></script>
+<script src="B1_A1.js"></script>
+<script src="A1_3_TERMS_FILE.js"></script>
+<script src="LINK.js"></script>
+<script src="BACK.js"></script>
+
+<script>
+let currentLang = B1_LANGS[0];
+let currentCountry = B2_CODES[0];
+let currentList = null;
+let A1_4_AGREE = false;
+const phoneInput = document.getElementById('phoneInput');
+function getAllowedPhoneLength(v){ const need = currentCountry.digits; return v.startsWith('0') ? need + 1 : need; }
+function applyLang(){
+  localStorage.setItem('salek_lang',currentLang.code);
+  const d={};
+  for(const k in B1_A1_TRANSLATIONS){d[k]=B1_A1_TRANSLATIONS[k][currentLang.code]||B1_A1_TRANSLATIONS[k].en||B1_A1_TRANSLATIONS[k].ar;}
+  const dir=currentLang.code==='ar' ? 'rtl' : currentLang.dir;
+  document.documentElement.lang=currentLang.code;
+  document.documentElement.dir=dir;
+  document.documentElement.setAttribute('dir',dir);
+  document.body.style.direction=dir;
+  document.getElementById('langBtn').textContent=currentLang.label;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n'); if(d[k]) el.textContent=d[k];});
+  document.getElementById('sheetSearch').placeholder=d.search;
+  updateCounter();
+}
+function openTerms(){
+  document.getElementById('termsText').textContent=A1_3_TERMS_FILE.terms[currentLang.code]||A1_3_TERMS_FILE.terms.ar;
+  document.getElementById('termsSheet').classList.add('open');
+}
+function A1_4_toggleAgree(){
+  A1_4_AGREE = !A1_4_AGREE;
+  document.getElementById('A1_4_Check').checked = A1_4_AGREE;
+  document.getElementById('A1-10').disabled = !A1_4_AGREE;
+}
+function updateCounter(){
+  let v=phoneInput.value.replace(/\D/g,'');
+  let allowed = getAllowedPhoneLength(v);
+  if(v.length>allowed) v=v.slice(0,allowed);
+  phoneInput.value=v; phoneInput.setAttribute('maxlength',allowed);
+  const el=document.getElementById('phoneCounter');
+  const d={};
+  for(const k in B1_A1_TRANSLATIONS){d[k]=B1_A1_TRANSLATIONS[k][currentLang.code]||B1_A1_TRANSLATIONS[k].en||B1_A1_TRANSLATIONS[k].ar;}
+  el.textContent=v.length+" / "+allowed+(v.length===allowed?" - "+d.done:"");
+  el.className="a1-counter"+(v.length===allowed?" ok":"");
+}
+phoneInput.addEventListener('input',updateCounter);
+const boxes=[...document.querySelectorAll('.a1-pass-box')];
+boxes.forEach((b,i)=>{b.addEventListener('input',()=>{b.value=b.value.replace(/\D/g,'').slice(0,1); if(b.value&&i<5) boxes[i+1].focus();}); b.addEventListener('keydown',(e)=>{if(e.key==='Backspace'&&!b.value&&i>0) boxes[i-1].focus();});});
+let show=false;
+document.getElementById('showPass').onclick=()=>{show=!show;boxes.forEach(b=>b.type=show?'text':'password');const d={};for(const k in B1_A1_TRANSLATIONS){d[k]=B1_A1_TRANSLATIONS[k][currentLang.code]||B1_A1_TRANSLATIONS[k].en||B1_A1_TRANSLATIONS[k].ar;}document.querySelector('[data-i18n="show"]').textContent=show?d.hide:d.show;};
+var _forgotUser=null,_forgotCode='';
+const fCodeBoxes=[...document.querySelectorAll('.f-code-box')];
+const fNewBoxes=[...document.querySelectorAll('.f-new-box')];
+function setup6Boxes(list, onFull){
+  list.forEach((b,i)=>{
+    b.addEventListener('input',()=>{
+      b.value=b.value.replace(/\D/g,'').slice(0,1);
+      if(b.value && i<5) list[i+1].focus();
+      if(onFull){ const v=list.map(x=>x.value).join(''); if(v.length===6) onFull(v); }
+    });
+    b.addEventListener('keydown',(e)=>{if(e.key==='Backspace'&&!b.value&&i>0) list[i-1].focus();});
+  });
+}
+setup6Boxes(fCodeBoxes,(v)=>{ if(v===_forgotCode){ document.getElementById('forgotStep2').style.display='none'; document.getElementById('forgotStep3').style.display='flex'; }});
+setup6Boxes(fNewBoxes,null);
+const fSecInput=document.getElementById('fSec');
+fSecInput.addEventListener('input',()=>{fSecInput.value=fSecInput.value.replace(/\D/g,'').slice(0,4);});
+function forgotPass(){
+  document.getElementById('forgotBox').style.display='block';
+  document.getElementById('fCodeArea').style.display='none';
+  document.getElementById('forgotStep1').style.display='block';
+  document.getElementById('forgotStep2').style.display='none';
+  document.getElementById('forgotStep3').style.display='none';
+  fCodeBoxes.forEach(b=>b.value=''); fNewBoxes.forEach(b=>b.value='');
+  var c=phoneInput.cloneNode(true); c.id='fPhone';c.value='';c.style.width='100%'; c.removeAttribute('maxlength');
+  document.getElementById('fPhoneSlot').innerHTML=''; document.getElementById('fPhoneSlot').appendChild(c);
+  var cc=document.createElement('div'); cc.id='fPhoneCounter';cc.style.fontSize='12px';cc.style.color='red';cc.style.direction='ltr';cc.style.textAlign='left';cc.textContent='0 / '+currentCountry.digits;
+  document.getElementById('fPhoneSlot').appendChild(cc);
+  c.oninput=function(){ c.value=c.value.replace(/\D/g,''); var a=getAllowedPhoneLength(c.value); if(c.value.length>a) c.value=c.value.slice(0,a); c.setAttribute('maxlength',a); cc.textContent=c.value.length+' / '+a; cc.style.color=c.value.length===a?'green':'red'; };
+}
+function forgotSendCode(){
+  var phone=document.getElementById('fPhone').value;
+  var sec=document.getElementById('fSec').value;
+  if(sec.length!==4){alert('رقم الأمان لازم 4 أرقام');return;}
+  var all=JSON.parse(localStorage.getItem('salek_dashboard')||'[]');
+  var u=all.find(x=>x.phone&&x.phone.endsWith(phone));
+  if(!u){alert('رقم الهاتف مش موجود');return;}
+  if(sec!==u.secNum){alert('رقم الأمان غلط');return;}
+  _forgotUser=u; _forgotCode=Math.floor(100000+Math.random()*900000).toString();
+  document.getElementById('fShowCode').innerText='الكود هو: '+_forgotCode;
+  document.getElementById('fCodeArea').style.display='block';
+  document.getElementById('forgotStep1').style.display='none';
+  document.getElementById('forgotStep2').style.display='flex';
+  document.getElementById('forgotStep3').style.display='none';
+  fCodeBoxes.forEach(b=>b.value=''); if(fCodeBoxes[0]) fCodeBoxes[0].focus();
+}
+function forgotSave(){
+  var np=fNewBoxes.map(b=>b.value).join('');
+  if(np.length!==6){alert('كلمة السر لازم 6 أرقام');return;}
+  var all=JSON.parse(localStorage.getItem('salek_dashboard')||'[]');
+  var u=all.find(x=>x.phone&&_forgotUser&&x.phone===_forgotUser.phone);
+  if(u){u.pass=np;u.password=np;localStorage.setItem('salek_dashboard',JSON.stringify(all));}
+  var m=document.createElement('div'); m.textContent=currentLang.code==='en' ? 'Password Changed' : 'تم تغيير الباسورد';
+  m.style.cssText='background:#0a8a4a;color:#fff;padding:12px;text-align:center;border-radius:10px;margin:10px 0;font-size:15px;font-weight:700';
+  document.getElementById('forgotStep3').appendChild(m);
+  setTimeout(function(){ document.getElementById('forgotBox').style.display='none'; document.getElementById('fCodeArea').style.display='none'; document.getElementById('forgotStep1').style.display='block'; document.getElementById('forgotStep2').style.display='none'; document.getElementById('forgotStep3').style.display='none'; fCodeBoxes.forEach(b=>b.value=''); fNewBoxes.forEach(b=>b.value=''); document.getElementById('fSec').value='';m.remove(); },1500);
+}
+function openList(type){
+  currentList=type; document.getElementById('sheetSearch').value="";
+  var tt={ar:['قائمة الأكواد','قائمة اللغات','قائمة التسجيل 24 نوع'],en:['Code List','Language List','Registration List 24 Types'],ur:['کوڈ لسٹ','زبان کی فہرست','رجسٹریشن لسٹ 24 اقسام']};
+  var lang=tt[currentLang.code]||tt.en;
+  document.getElementById('sheetTitle').textContent=type==='B2'?lang[0]:type==='B1'?lang[1]:lang[2];
+  document.getElementById('sheet').classList.add('open'); renderList();
+}
+function closeList(){document.getElementById('sheet').classList.remove('open');}
+function renderList(){
+  const q=(document.getElementById('sheetSearch').value||"").trim();
+  const box=document.getElementById('sheetList'); box.innerHTML="";
+  if(currentList==='B2'){
+    B2_CODES.filter(c=>{
+      if(!q) return true; const qq=q.toLowerCase();
+      if(c.name.toLowerCase().includes(qq)) return true;
+      if(B1_B2_COUNTRIES_TR[c.code]&&Object.values(B1_B2_COUNTRIES_TR[c.code]).join(" ").toLowerCase().includes(qq)) return true;
+      if(c.code.includes(q)) return true;
+      if(c.code==='+1'){const isCan=c.name.indexOf('كندا')!==-1; if('canada'.includes(qq)&&isCan) return true; if(('united states'.includes(qq)||'america'.includes(qq))&&!isCan) return true;}
+      const tr=B1_B2_COUNTRIES_TR[c.code]||{}; return Object.values(tr).some(v=>String(v).toLowerCase().includes(qq));
+    }).forEach(c=>{const d=document.createElement('div');d.className='a1-item';d.innerHTML='<span class="flag">'+c.flag+'</span><span class="nm">'+c.n+' - '+getCountryName(c)+'</span><span class="cd">'+c.code+'</span>';d.onclick=()=>selectCountry(c);box.appendChild(d);});
+  } else if(currentList==='B1'){
+    B1_LANGS.filter(l=>!q||l.label.includes(q)).forEach(l=>{const d=document.createElement('div');d.className='a1-item';d.innerHTML='<span class="flag">🌐</span><span class="nm">'+l.label+'</span><span class="cd"></span>';d.onclick=()=>selectLang(l);box.appendChild(d);});
+  } else {
+    B3_REGS.filter(r=>!q||getRegName(r).toLowerCase().includes(q)||String(r.n).includes(q)).forEach(r=>{var nm=getRegName(r);const d=document.createElement('div');d.className='a1-item';d.innerHTML='<span class="flag">'+r.n+'</span><span class="nm">'+nm+'</span>';d.onclick=()=>selectReg(r);box.appendChild(d);});
+  }
+}
+function getCountryName(c){ return (B1_B2_COUNTRIES_TR[c.code] && B1_B2_COUNTRIES_TR[c.code][currentLang.code]) || c.name; }
+function getRegName(r){ return (r.names && r.names[currentLang.code]) || r.name || r.n; }
+function selectCountry(c){currentCountry=c;document.getElementById('topFlag').textContent=c.flag;document.getElementById('topName').textContent=getCountryName(c);document.getElementById('codeFlag').textContent=c.flag;document.getElementById('codeTxt').textContent=c.code;document.getElementById('codeName').textContent=c.name;document.getElementById('phoneInput').value="";updateCounter();closeList();}
+function selectLang(l){currentLang=l;localStorage.setItem('salek_lang',l.code);applyLang();closeList();}
+function selectReg(r){closeList();location.href='A1-B3-'+r.n+'.html?n='+r.n;}
+function showMsgBox(msg){
+  var old=document.getElementById('salekMsgBox');if(old)old.remove();
+  var ov=document.createElement('div');ov.id='salekMsgBox';
+  ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px;';
+  ov.innerHTML='<div style="background:#fff;border-radius:16px;padding:22px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)"><div style="font-size:15px;line-height:1.7;color:#222;margin-bottom:16px">'+msg+'</div><button id="salekMsgOk" style="background:#2563eb;color:#fff;border:0;padding:10px 28px;border-radius:10px;font-size:15px;cursor:pointer">OK</button></div>';
+  document.body.appendChild(ov);
+  document.getElementById('salekMsgOk').onclick=function(){ov.remove();};
+  ov.onclick=function(e){if(e.target===ov)ov.remove();};
+}
+function loginBtnClick(){
+  const phone=phoneInput.value; const pass=boxes.map(b=>b.value).join(''); const allowed=getAllowedPhoneLength(phone);
+  if(phone.length!==allowed){ showMsgBox('رقم الهاتف ناقص - أكمل '+allowed+' رقم');return; }
+  if(pass.length!==6){ showMsgBox('كلمة السر لازم 6 أرقام');return; }
+  if(!A1_4_AGREE){showMsgBox('وافق على الشروط والأحكام أولا');return;}
+  localStorage.setItem('salek_lang',currentLang.code); location.href='A2.html';
+}
+function enterAsGuest(){
+  document.getElementById('guestTitle').textContent=currentLang.code==='en' ? 'Guest' : 'ضيف';
+  document.getElementById('guestMsg').textContent=currentLang.code==='en' ? 'You will enter the same app - Add to cart - Stop after cart - No order' : 'هتدخل التطبيق نفسه - تضيف للسلة - وتقف بعد السلة - مفيش طلب';
+  document.getElementById('guestBox').style.display='block';
+}
+function enterGuestGo(){document.getElementById('guestBox').style.display='none';localStorage.setItem('salek_lang',currentLang.code);location.href='A2.html';}
+document.getElementById('termsPreview').textContent=(A1_3_TERMS_FILE.terms[currentLang.code]||A1_3_TERMS_FILE.terms.ar).slice(0,60)+"...";
+applyLang();
+</script>
+</body>
+</html>
