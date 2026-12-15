@@ -187,31 +187,14 @@ function toggleShowPass(btn){
   <div id="sheetTitle"></div>
   <input id="sheetSearch" oninput="renderList()">
   <div id="sheetList"></div>
-  <button class="greenBtn" onclick="closeList()">إغلاق</button>
-</div>
-
-<!-- Terms Sheet -->
-<div id="termsSheet">
-  <div id="termsText"></div>
-  <button class="greenBtn" onclick="document.getElementById('termsSheet').classList.remove('open')">إغلاق</button>
-</div>
-
-<script src="B1.js"></script>
-<script src="B2.js"></script>
-<script src="B3.js"></script>
-<script src="B1_B2.js"></script>
-<script src="B1_A1.js"></script>
-<script src="A1_3_TERMS_FILE.js"></script>
-<script src="LINK.js"></script>
-<script src="BACK.js"></script>
-
-<script>
+<script src="salek-tarkeem.js"></script><script>
 let currentLang = B1_LANGS[0];
 let currentCountry = B2_CODES[0];
 let currentList = null;
 let A1_4_AGREE = false;
 const phoneInput = document.getElementById('phoneInput');
-function getAllowedPhoneLength(v){ const need = currentCountry.len || 10; return v && v.startsWith('0') ? need + 1 : need; }
+function getCountryLen(c){ return (c && (c.len || c.digits || c.length)) || 10; }
+function getAllowedPhoneLength(v){ var need = getCountryLen(currentCountry); return (v && v.startsWith('0')) ? need + 1 : need; }
 function applyLang(){
   localStorage.setItem('salek_lang',currentLang.code);
   const d={};
