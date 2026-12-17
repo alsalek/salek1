@@ -56,7 +56,7 @@ AM: { ar: "أرمينيا", en: "Armenia", fr: "Arménie", de: "Armenien", es: "
 AZ: { ar: "أذربيجان", en: "Azerbaijan", fr: "Azerbaïdjan", de: "Aserbaidschan", es: "Azerbaiyán", it: "Azerbaigian", pt: "Azerbaijão", tr: "Azerbaycan", ur: "آذربائیجان", hi: "अज़रबैजान", bn: "আজারবাইজান", ru: "Азербайджан", zh: "阿塞拜疆", id: "Azerbaijan", fa: "آذربایجان", ja: "アゼルバイジャン", ko: "아제르바이잔", th: "อาเซอร์ไบจาน", vi: "Azerbaijan", nl: "Azerbeidzjan", sv: "Azerbajdzjan", sw: "Azerbaijan", ha: "Azerbaijan", am: "አዘርባይጃን", so: "Asarbayjan" },
 GE: { ar: "جورجيا", en: "Georgia", fr: "Géorgie", de: "Georgien", es: "Georgia", it: "Georgia", pt: "Geórgia", tr: "Gürcistan", ur: "جارجیا", hi: "जॉर्जिया", bn: "জর্জিয়া", ru: "Грузия", zh: "格鲁吉亚", id: "Georgia", fa: "گرجستان", ja: "ジョージア", ko: "조지아", th: "จอร์เจีย", vi: "Gruzia", nl: "Georgië", sv: "Georgien", sw: "Georgia", ha: "Jojiya", am: "ጆርጂያ", so: "Joojiya" },
 IR: { ar: "إيران", en: "Iran", fr: "Iran", de: "Iran", es: "Irán", it: "Iran", pt: "Irã", tr: "İran", ur: "ایران", hi: "ईरान", bn: "ইরান", ru: "Иран", zh: "伊朗", id: "Iran", fa: "ایران", ja: "イラン", ko: "이란", th: "อิหร่าน", vi: "Iran", nl: "Iran", sv: "Iran", sw: "Iran", ha: "Iran", am: "ኢራን", so: "Iiraan" },
-IL: { ar: "إسرائيل", en: "Israel", fr: "Israël", de: "Israel", es: "Israel", it: "Israele", pt: "Israel", tr: "İsrail", ur: "اسرائیل", hi: "इज़राइल", bn: "ইসরায়েল", ru: "Израиль", zh: "以色列", id: "Israel", fa: "اسرائیل", ja: "イスラエル", ko: "이스라엘", th: "อิสราเอล", vi: "Israel", nl: "Israël", sv: "Israel", sw: "Israel", ha: "Isra'ila", am: "እስራኤል", so: "Israa'iil" },
+
 KG: { ar: "قيرغيزستان", en: "Kyrgyzstan", fr: "Kirghizistan", de: "Kirgisistan", es: "Kirguistán", it: "Kirghizistan", pt: "Quirguistão", tr: "Kırgızistan", ur: "کرغیزستان", hi: "किर्गिज़स्तान", bn: "কিরগিজস্তান", ru: "Кыргызстан", zh: "吉尔吉斯斯坦", id: "Kirgistan", fa: "قرقیزستان", ja: "キルギス", ko: "키르기스스탄", th: "คีร์กีซสถาน", vi: "Kyrgyzstan", nl: "Kirgizië", sv: "Kirgizistan", sw: "Kyrgyzstan", ha: "Kirgizistan", am: "ኪርጊስታን", so: "Kirgistaan" },TJ: { ar: "طاجيكستان", en: "Tajikistan", fr: "Tadjikistan", de: "Tadschikistan", es: "Tayikistán", it: "Tagikistan", pt: "Tajiquistão", tr: "Tacikistan", ur: "تاجکستان", hi: "ताजिकिस्तान", bn: "তাজিকিস্তান", ru: "Таджикистан", zh: "塔吉克斯坦", id: "Tajikistan", fa: "تاجیکستان", ja: "タジキスタン", ko: "타지키스탄", th: "ทาจิกิสถาน", vi: "Tajikistan", nl: "Tadzjikistan", sv: "Tadzjikistan", sw: "Tajikistan", ha: "Tajikistan", am: "ታጂኪስታን", so: "Taajikistaan" },
 TM: { ar: "تركمانستان", en: "Turkmenistan", fr: "Turkménistan", de: "Turkmenistan", es: "Turkmenistán", it: "Turkmenistan", pt: "Turcomenistão", tr: "Türkmenistan", ur: "ترکمانستان", hi: "तुर्कमेनिस्तान", bn: "তুর্কমেনিস্তান", ru: "Туркменистан", zh: "土库曼斯坦", id: "Turkmenistan", fa: "ترکمنستان", ja: "トルクメニスタン", ko: "투르크메니스탄", th: "เติร์กเมนิสถาน", vi: "Turkmenistan", nl: "Turkmenistan", sv: "Turkmenistan", sw: "Turkmenistan", ha: "Turkmenistan", am: "ቱርክሜኒስታን", so: "Turkmenistaan" },
 UZ: { ar: "أوزبكستان", en: "Uzbekistan", fr: "Ouzbékistan", de: "Usbekistan", es: "Uzbekistán", it: "Uzbekistan", pt: "Uzbequistão", tr: "Özbekistan", ur: "ازبکستان", hi: "उज़्बेकिस्तान", bn: "উজবেকিস্তান", ru: "Узбекистан", zh: "乌兹别克斯坦", id: "Uzbekistan", fa: "ازبکستان", ja: "ウズベキスタン", ko: "우즈베키스탄", th: "อุซเบกิสถาน", vi: "Uzbekistan", nl: "Oezbekistan", sv: "Uzbekistan", sw: "Uzbekistan", ha: "Uzbekistan", am: "ኡዝቤኪስታን", so: "Usbekistaan" },
@@ -274,5 +274,31 @@ var SalekLang = (function(){
   function getNameCurrent(code){ return getName(code, currentLangCode()); }
   return { KEYS: KEYS, DATA: DATA, getName: getName, list: list, listSorted: listSorted, keys: keys, count: count, has: has, currentLangCode: currentLangCode, getNameCurrent: getNameCurrent };
 })();
-if(typeof window !== 'undefined'){ window.SalekLang = SalekLang; window.SALEK_LANG_KEYS = SalekLang.KEYS; }
-if(typeof module !== 'undefined' && module.exports){ module.exports = SalekLang; }
+window.SALEK_UI = {
+  phone:{ar:'رقم الهاتف',en:'Phone number',fr:'Numéro de téléphone',it:'Numero di telefono',de:'Telefonnummer'},
+  password:{ar:'كلمة السر',en:'Password',fr:'Mot de passe',it:'Password',de:'Passwort'},
+  show:{ar:'إظهار',en:'Show',fr:'Afficher',it:'Mostra',de:'Anzeigen'},
+  hide:{ar:'إخفاء',en:'Hide',fr:'Masquer',it:'Nascondi',de:'Ausblenden'},
+  forgot:{ar:'نسيت الباسورد',en:'Forgot password',fr:'Mot de passe oublié',it:'Password dimenticata',de:'Passwort vergessen'},
+  newAccount:{ar:'إنشاء حساب جديد',en:'Create new account',fr:'Créer un compte',it:'Crea nuovo account',de:'Neues Konto erstellen'},
+  agree:{ar:'موافق على',en:'I agree to',fr:"J'accepte",it:'Accetto',de:'Ich stimme zu'},
+  terms:{ar:'الشروط والأحكام',en:'Terms and Conditions',fr:'Conditions générales',it:'Termini e condizioni',de:'AGB'},
+  enter:{ar:'دخول',en:'Login',fr:'Connexion',it:'Accedi',de:'Anmelden'},
+  close:{ar:'إغلاق',en:'Close',fr:'Fermer',it:'Chiudi',de:'Schließen'},
+  reg_title:{ar:'قائمة التسجيل',en:'Registration list',fr:"Liste d'inscription",it:'Elenco registrazione',de:'Registrierungsliste'},
+  guest_title:{ar:'ضيف',en:'Guest',fr:'Invité',it:'Ospite',de:'Gast'},
+  langs_list:{ar:'قائمة اللغات',en:'Languages',fr:'Langues',it:'Lingue',de:'Sprachen'},
+codes_list:{ar:'قائمة الأكواد',en:'Country codes',fr:'Indicatifs',it:'Prefissi',de:'Ländervorwahlen'},
+regs_list:{ar:'قائمة التسجيل',en:'Registration',fr:'Inscription',it:'Registrazione',de:'Registrierung'},
+phone_incomplete_start:{ar:'رقم الهاتف ناقص - أكمل',en:'Phone number incomplete - enter',fr:'Numéro incomplet - entrez',it:'Numero incompleto - inserisci ',de:'Nummer unvollständig -'},
+phone_incomplete_end:{ar:' رقم',en:' digits',fr:' chiffres',it:' cifre',de:' Ziffern'},
+pass_must_6:{ar:'كلمة السر لازم 6 أرقام',en:'Password must be 6 digits',fr:'Le mot de passe doit contenir 6 chiffres',it:'La password deve avere 6 cifre',de:'Passwort muss 6 Ziffern haben'},
+agree_terms_first:{ar:'وافق على الشروط والأحكام الأول',en:'Agree to the terms first',fr:"Acceptez d'abord les conditions",it:'Accetta prima i termini',de:'Stimme zuerst den Bedingungen zu'}
+};
+window.tr = function(key, fallback) {
+  var lang = 'ar';
+  try { lang = SalekLang.currentLangCode() || 'ar'; } catch (e) {}
+  var dict = window.SALEK_UI && SALEK_UI[key];
+  if (dict) return dict[lang] || dict.en || dict.ar;
+  return fallback || key;
+};

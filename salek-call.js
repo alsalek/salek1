@@ -203,3 +203,89 @@ function setLiveTrack(onOff) {
   }
   return null;
 }
+// دالة واحدة - من غير قاموس - من غير عذاب
+// مفيش حرف نكتبه يتغير - الحرف في الكود يفضل عربي زي ما هو
+// هي بس - تترجم اللي هيظهر للمستخدم - مش كل حاجة
+// بتقول لنفسها - مش بتقولك انت - في ثانية - حسب لغة المستخدم
+function tarjemKoll() {
+  var lang = 'ar';
+  try {
+    if (typeof SalekLang !== 'undefined' && SalekLang.currentLangCode) {
+         lang = typeof SalekLang.currentLangCode === 'function' ? SalekLang.currentLangCode() : SalekLang.currentLangCode;
+    } else if (typeof currentLang !== 'undefined' && currentLang && currentLang.code) {
+      lang = String(currentLang.code).toLowerCase();
+    }
+  } catch (e) { lang = 'ar'; }
+    lang = String(lang || 'ar').toLowerCase();
+
+  try {
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+            var key = el.getAttribute('data-i18n');
+      var dict = window.SALEK_UI && SALEK_UI[key];
+      if (dict) { el.textContent = dict[lang] || dict.en || dict.ar; continue; }
+      if (!el.getAttribute('data-ar')) {
+        var txt = (el.textContent || '').trim();
+        if (txt) el.setAttribute('data-ar', txt);
+      }
+      var arTxt = el.getAttribute('data-ar');
+      if (!arTxt) continue;
+      if (lang === 'ar') {
+        if (el.textContent !== arTxt) el.textContent = arTxt;
+        continue;
+      }
+      continue;      
+      tarjemAuto(arTxt, lang, el);
+    }
+
+    var ph = document.querySelectorAll('[data-i18n-placeholder]');
+    for (var j = 0; j < ph.length; j++) {
+      var elp = ph[j];
+      if (!elp.getAttribute('data-ar-ph')) {
+        var tph = elp.getAttribute('placeholder') || '';
+        if (tph) elp.setAttribute('data-ar-ph', tph);
+      }
+      var arPh = elp.getAttribute('data-ar-ph');
+      if (!arPh) continue;
+      if (lang === 'ar') { elp.setAttribute('placeholder', arPh); continue; }
+      tarjemAutoPh(arPh, lang, elp);
+    }
+
+    var cs = document.querySelectorAll('[data-country]');
+    for (var c = 0; c < cs.length; c++) {
+      var elc = cs[c];
+      var code = elc.getAttribute('data-country');
+      if (typeof SalekLang !== 'undefined' && SalekLang.getName) {
+        var nm = SalekLang.getName(code, lang);
+        if (nm) elc.textContent = nm;
+      }
+    }
+
+    if (document.documentElement) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
+    }
+  } catch (e) {}
+  return lang;
+}
+let _lastLang = '';
+setInterval(function () {
+  let l = '';
+  try {
+    if (window.SalekLang && SalekLang.currentLangCode) {
+      l = typeof SalekLang.currentLangCode === 'function'
+        ? SalekLang.currentLangCode()
+        : SalekLang.currentLangCode;
+    }
+  } catch (e) {}
+  if (!l) {
+    try { l = localStorage.getItem('salek_lang') || ''; } catch (e) {}
+  }
+  if (!l) l = document.documentElement.lang || '';
+  l = String(l).toLowerCase().slice(0, 2);
+  if (l && l !== _lastLang) {
+    _lastLang = l;
+    tarjemKoll();
+  }
+}, 400);
