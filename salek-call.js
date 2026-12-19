@@ -1,3 +1,4 @@
+document.write('<script src="salek-users.js"><\/script>');
 var SALEK_SERIAL = 0;
 var SALEK_TYPES = {};
 var SALEK_USED_PREFIX = {};
@@ -207,6 +208,38 @@ function setLiveTrack(onOff) {
 // مفيش حرف نكتبه يتغير - الحرف في الكود يفضل عربي زي ما هو
 // هي بس - تترجم اللي هيظهر للمستخدم - مش كل حاجة
 // بتقول لنفسها - مش بتقولك انت - في ثانية - حسب لغة المستخدم
+function tarjemAutoCore(txt, lang, apply) {
+  if (!txt || !lang || lang === 'ar') return;
+  var key = 'salek_tr_' + lang + '_' + txt;
+  var cached = null;
+  try { cached = localStorage.getItem(key); } catch (e) {}
+  if (cached) { apply(cached); return; }
+  fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=' + encodeURIComponent(lang) + '&dt=t&q=' + encodeURIComponent(txt))
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var t = '';
+      if (d && d[0]) {
+        for (var i = 0; i < d[0].length; i++) {
+          if (d[0][i] && d[0][i][0]) t += d[0][i][0];
+        }
+      }
+      if (t) {
+        try { localStorage.setItem(key, t); } catch (e) {}
+        apply(t);
+      }
+    })
+    .catch(function () {});
+}
+function tarjemAuto(arTxt, lang, el) {
+  tarjemAutoCore(arTxt, lang, function (t) {
+    if (el) el.textContent = t;
+  });
+}
+function tarjemAutoPh(arPh, lang, elp) {
+  tarjemAutoCore(arPh, lang, function (t) {
+    if (elp) elp.setAttribute('placeholder', t);
+  });
+}
 function tarjemKoll() {
   var lang = 'ar';
   try {
@@ -235,7 +268,7 @@ function tarjemKoll() {
         if (el.textContent !== arTxt) el.textContent = arTxt;
         continue;
       }
-      continue;      
+      
       tarjemAuto(arTxt, lang, el);
     }
 
@@ -289,3 +322,4 @@ setInterval(function () {
     tarjemKoll();
   }
 }, 400);
+function salekGetTerms(){ return localStorage.getItem('salek_terms') || ''; }

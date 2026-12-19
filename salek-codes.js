@@ -49,7 +49,7 @@ var SALEK_CODES=[
 {b2:"A1-B2-47",code:"AZ",dial:"+994",flag:"🇦🇿",len:9},
 {b2:"A1-B2-48",code:"GE",dial:"+995",flag:"🇬🇪",len:9},
 {b2:"A1-B2-49",code:"IR",dial:"+98",flag:"🇮🇷",len:10},
-{b2:"A1-B2-50",code:"IL",dial:"+972",flag:"🇮🇱",len:9},
+
 {b2:"A1-B2-51",code:"KG",dial:"+996",flag:"🇰🇬",len:9},
 {b2:"A1-B2-52",code:"TJ",dial:"+992",flag:"🇹🇯",len:9},
 {b2:"A1-B2-53",code:"TM",dial:"+993",flag:"🇹🇲",len:8},
