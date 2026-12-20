@@ -23,12 +23,12 @@ html, body{ touch-action: manipulation; overscroll-behavior: none; -webkit-text-
 </style>
 </head>
 <body><div id="wrap">
-<img id="A1-0" src="logo.jpg" style="width:200px;display:block;margin:0 auto">
+<img id="A1-0" src="logo.jpg" style="width:200px;display:block;margin:0 auto;height:130px;object-fit:contain">
 
 <!-- A1-1 - Display -->
 
 <button id="langBtn" onclick="openList('B1')" style="position:absolute;top:12px;left:12px;background:#22c55e;border:0;padding:6px 18px;border-radius:50px;font-weight:800;color:#fff;z-index:99">عربى</button>
-<div style="position:absolute;top:12px;right:12px;left:auto;z-index:99"><span id="topFlag"></span> <span id="topName"></span></div>
+<div id="A1-1" style="position:absolute;top:12px;right:2mm;left:auto;z-index:99;width:170px;height:52px;min-height:52px;overflow:hidden;text-align:right;display:flex;align-items:center;justify-content:flex-start;gap:6px;box-sizing:border-box"><span id="topFlag"></span> <span id="topName"></span></div>
 </div>
 
 </div><div id="sheet">
@@ -41,11 +41,11 @@ data-num="A1-B1,B2,B3-C1" data-i18n="close" onclick="closeList()" style="backgro
 </div>
 <div id="A1-5" style="width:100%;margin:0;box-sizing:border-box">
 <div style="display:flex;align-items:center;width:100%;margin-bottom:1mm">
-<div id="A1-12" style="width:38%;text-align:center;font-size:14px;font-weight:600">مصر</div>
+<div id="A1-12" style="width:38%;text-align:center;font-size:14px;font-weight:600;height:20px;line-height:20px;white-space:nowrap">مصر</div>
 <label data-i18n="phone" style="flex:1;text-align:left;margin-left:2mm">رقم الهاتف</label>
 </div> 
   <div class="phone-row" style="display:flex;gap:8px;width:100%;margin:0;box-sizing:border-box;align-items:center;direction:rtl;justify-content:flex-start">
-    <button onclick="_pickTarget='main';openList('B2')" style="background:#22c55e;border:0;padding:10px 12px;border-radius:10px;font-weight:800;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;flex:0 0 auto;min-width:120px;max-width:150px;box-sizing:border-box;margin-right:0">
+    <button id="A1-B2" onclick="_pickTarget='main';openList('B2')" style="background:#22c55e;border:0;padding:10px 12px;border-radius:10px;font-weight:800;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;flex:0 0 auto;min-width:120px;max-width:150px;box-sizing:border-box;margin-right:0;width:150px;height:54px">
       <span id="codeFlag"></span>
       <span id="codeTxt"></span>
       <span id="codeName" style="display:none"></span>
@@ -152,6 +152,7 @@ function updateHeader(){
   document.getElementById('codeName').textContent = nm;
 document.getElementById('A1-12').textContent = nm;
 }
+setInterval(function(){updateHeader();},500);
 function updateCounter(){
   var pIn = document.getElementById('phoneInput');
   var pCnt = document.getElementById('phoneCounter');
@@ -304,7 +305,8 @@ document.getElementById('sheet').classList.remove('open');
 }
 function selectReg(r){
   closeList();
-  location.href = r.b3 + '.html?n=' + r.b3;
+if(r.b3==='A1-B3-01'){var rows=JSON.parse(localStorage.getItem('salek_t1_rows')||'[]');var ok=rows.some(function(x){return x.from==='A1'&&x.to==='A2'&&x.fein==='front'&&x.state==='linked';});if(!ok){(function(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:9999';d.innerHTML='<div style="background:#fff;border-radius:16px;padding:24px 20px;width:82%;max-width:340px;text-align:center;font-size:18px;font-weight:700;color:#c00">لسه مش مربوطة في T1<br><button onclick="this.parentNode.parentNode.remove()" style="margin-top:18px;width:100%;padding:12px;border:0;border-radius:10px;background:#0b5cff;color:#fff;font-size:16px;font-weight:800">حسنًا</button></div>';document.body.appendChild(d);})();return;}}
+location.replace((r.b3==='A1-B3-01'?r.b3+'-A2':r.b3)+'.html?n='+r.b3);
 }
 function showMsgBox(msg){
   var old = document.getElementById('salekMsgBox'); if(old) old.remove();
@@ -519,6 +521,22 @@ function updateA1_12(){
   }
 }
 updateA1_12();
+</script>
+<script>
+function salekNada(){
+  if(typeof SALEK_CODES!=="undefined" && typeof SALEK_REGS!=="undefined"){
+    try{ B2_CODES=SALEK_CODES; }catch(e){}
+    try{ B3_REGS=SALEK_REGS; }catch(e){}
+    if(typeof updateA1_12==="function") updateA1_12();
+    return;
+  }
+  var s=document.createElement("script");
+  s.src="salek-tarkeem.js?n="+Date.now();
+  s.onload=salekNada;
+  s.onerror=function(){ setTimeout(salekNada,500); };
+  document.head.appendChild(s);
+}
+salekNada();
 </script>
 </body>
 </html>

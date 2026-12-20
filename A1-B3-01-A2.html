@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل عميل</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#f5f5f5}
+.A3_header{position:relative;background:#fff;padding:14px 16px;border-bottom:1px solid #ddd}
+.A3_1{text-align:center;font-size:20px;font-weight:bold}
+.A3_2{position:absolute;left:12px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:26px;cursor:pointer;padding:4px 10px}
+.A3_3{width:110px;height:110px;border:2px dashed #999;border-radius:50%;margin:20px auto 6px;display:flex;align-items:center;justify-content:center;font-size:34px;background:#fff;overflow:hidden;cursor:pointer}
+.A3_3 img{width:100%;height:100%;object-fit:cover}
+.A3_3_text{text-align:center;color:#555;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="A3_header">
+  <div class="A3_1" data-num="A1-B3-01-A3-1" data-i18n="auto">تسجيل عميل</div>
+  <button class="A3_2" data-num="A1-B3-01-A3-2" onclick="location.replace('A1.html')">&gt;</button>
+</div>
+
+<div class="A3_3" data-num="A1-B3-01-A3-3" onclick="document.getElementById('A3_3_file').click()">📷</div>
+<div class="A3_3_text" data-i18n="auto">مكان الصورة اختياري، دوس على الدايرة</div>
+<input type="file" id="A3_3_file" accept="image/*" style="display:none" onchange="A3_3_show(this)">
+
+<script>
+function A3_3_show(inp){
+  if(!inp.files||!inp.files[0])return;
+  var img=document.createElement('img');
+  img.src=URL.createObjectURL(inp.files[0]);
+  var box=document.querySelector('.A3_3');
+  box.innerHTML='';
+  box.appendChild(img);
+}
+</script>
+
+<script src="salek-lang.js"></script>
+<script src="salek-call.js"></script>
+<script>
+history.pushState(null,'',location.href);
+window.addEventListener('popstate',function(){
+var rows=JSON.parse(localStorage.getItem('salek_t1_rows')||'[]');
+var ok=rows.some(function(x){return x.from==='A2'&&x.to==='A1'&&x.fein==='back'&&x.state==='linked';});
+if(ok){location.replace('A1.html');return;}
+history.pushState(null,'',location.href);
+var d=document.createElement('div');
+d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:9999';
+d.innerHTML='<div style="background:#fff;border-radius:16px;padding:24px 20px;width:82%;max-width:340px;text-align:center;font-size:18px;font-weight:700;color:#c00">لسه مش مربوطة في T1<br><button onclick="this.parentNode.parentNode.remove()" style="margin-top:18px;width:100%;padding:12px;border:0;border-radius:10px;background:#0b5cff;color:#fff;font-size:16px;font-weight:800">حسنًا</button></div>';
+document.body.appendChild(d);
+});
+</script>
+</body>
+</html>
