@@ -115,7 +115,7 @@ d.innerHTML='<div style="background:#fff;border-radius:16px;padding:24px 20px;wi
 document.body.appendChild(d);
 }
 function salekEl(placeId, id){ var p=document.getElementById(placeId); if(!p) return document.getElementById(id); var el=p.querySelector('#'+CSS.escape(id)) || p.querySelector('[data-orig-id="'+id+'"]'); return el || document.getElementById(id); }
-function drawOriginal(name,placeId){var p=document.getElementById(placeId);if(!p||typeof SALEK_DRAWINGS==='undefined'||!SALEK_DRAWINGS[name])return false;p.innerHTML=SALEK_DRAWINGS[name];var safe=String(placeId).replace(/[^A-Za-z0-9_-]/g,'_');var nodes=p.querySelectorAll('[id]');nodes.forEach(function(el){var orig=el.getAttribute('id');el.setAttribute('data-orig-id',orig);var exists=document.querySelectorAll('[data-orig-id="'+orig+'"]');if(exists.length>1){el.setAttribute('id',orig+'--'+safe);} });if(p.firstElementChild){p.firstElementChild.setAttribute('data-place',placeId);if(/^D\d+$/.test(placeId))p.firstElementChild.setAttribute('data-d',placeId);}return true;}
+function drawOriginal(name,placeId){var p=document.getElementById(placeId);if(!p||typeof SALEK_DRAWINGS==='undefined'||!SALEK_DRAWINGS[name])return false;p.innerHTML=SALEK_DRAWINGS[name];var safe=String(placeId).replace(/[^A-Za-z0-9_-]/g,'_');var nodes=p.querySelectorAll('[id]');nodes.forEach(function(el){var orig=el.getAttribute('id');el.setAttribute('data-orig-id',orig);var exists=document.querySelectorAll('[data-orig-id="'+orig+'"]');if(exists.length>1){el.setAttribute('id',orig+'--'+safe);} });if(p.firstElementChild){p.firstElementChild.setAttribute('data-place',placeId);p.firstElementChild.setAttribute('data-num',p.getAttribute('data-num')||'');p.firstElementChild.setAttribute('data-fingerprint',p.getAttribute('data-fingerprint')||('A1:'+(p.getAttribute('data-num')||'')+':'+placeId));p.firstElementChild.setAttribute('data-original',name);if(/^D\d+$/.test(placeId))p.firstElementChild.setAttribute('data-d',placeId);}return true;}
 
 // تشغيل أصل الهاتف والباسورد وقائمة الاختيار - ثابت مع رسمتهم في الأصل
 window.SALEK_ACCOUNT=window.SALEK_ACCOUNT||{lang:{code:(localStorage.getItem('salek_lang')||'ar')},country:null,list:null};
@@ -285,3 +285,18 @@ SALEK_DRAWINGS.CREATE_ACCOUNT=SALEK_DRAWINGS.NEWACC;
 SALEK_DRAWINGS.TERMS_CHECK=SALEK_DRAWINGS.TERMSCHK;
 SALEK_DRAWINGS.BUTTON=SALEK_DRAWINGS.ENTER;
 SALEK_DRAWINGS.R25_GUEST=SALEK_DRAWINGS.GUEST;
+// أصول A1 برقمها ومكانها وبصمة مكانها ومقاساتها - النسخة تحمل معلومات صاحبها بس
+var SALEK_A1_ORIGINALS={
+TOP:{num:'A1-1',place:'place-A1-1',fingerprint:'A1:A1-1:place-A1-1',height:28},
+LANG_BTN:{num:'B1',place:'place-B1',fingerprint:'A1:B1:place-B1',height:36},
+LOGO:{num:'A1-0',place:'place-A1-0',fingerprint:'A1:A1-0:place-A1-0',width:200,height:130},
+SHEET:{num:'A1-B1,B2,B3',place:'place-B1-B2-B3',fingerprint:'A1:A1-B1,B2,B3:place-B1-B2-B3',height:0},
+PHONE:{num:'A1-6',place:'place-A1-6',fingerprint:'A1:A1-6:place-A1-6',height:105,fieldHeight:54},
+PASSWORD:{num:'A1-7',place:'place-A1-7',fingerprint:'A1:A1-7:place-A1-7',height:78,fieldHeight:52},
+FORGOT_LINK:{num:'A1-9',place:'place-A1-9',fingerprint:'A1:A1-9:place-A1-9',height:24},
+CREATE_ACCOUNT:{num:'A1-10',place:'place-A1-10',fingerprint:'A1:A1-10:place-A1-10',height:24},
+TERMS_CHECK:{num:'A1-4,A1-5',place:'place-A1-4-A1-5',fingerprint:'A1:A1-4,A1-5:place-A1-4-A1-5',height:44},
+BUTTON:{num:'A1-11',place:'place-A1-11',fingerprint:'A1:A1-11:place-A1-11',height:44},
+R25_GUEST:{num:'A1-12',place:'place-A1-12',fingerprint:'A1:A1-12:place-A1-12',height:40},
+TERMSHEET:{num:'A1-4',place:'place-A1-4',fingerprint:'A1:A1-4:place-A1-4',height:0}
+};

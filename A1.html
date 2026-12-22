@@ -27,29 +27,29 @@ html, body{ touch-action: manipulation; overscroll-behavior: none; -webkit-text-
 </head>
 <body><div id="wrap">
 <div id="topRow">
-<div id="place-A1-1" data-num="A1-1" data-original="TOP"></div>
-<div id="place-B1" data-num="B1" data-original="LANG_BTN"></div>
-<div id="place-A1-0" data-num="A1-0" data-original="LOGO"></div>
+<div id="place-A1-1" data-num="A1-1" data-original="TOP" data-fingerprint="A1:A1-1:place-A1-1"></div>
+<div id="place-B1" data-num="B1" data-original="LANG_BTN" data-fingerprint="A1:B1:place-B1"></div>
+<div id="place-A1-0" data-num="A1-0" data-original="LOGO" data-fingerprint="A1:A1-0:place-A1-0"></div>
 </div>
-<div id="place-B1-B2-B3" data-num="A1-B1,B2,B3" data-original="SHEET"></div>
-<div id="place-A1-6" data-num="A1-6" data-original="PHONE"></div>
-<div id="place-A1-7" data-num="A1-7" data-original="PASSWORD"></div>
+<div id="place-B1-B2-B3" data-num="A1-B1,B2,B3" data-original="SHEET" data-fingerprint="A1:A1-B1,B2,B3:place-B1-B2-B3"></div>
+<div id="place-A1-6" data-num="A1-6" data-original="PHONE" data-fingerprint="A1:A1-6:place-A1-6"></div>
+<div id="place-A1-7" data-num="A1-7" data-original="PASSWORD" data-fingerprint="A1:A1-7:place-A1-7"></div>
 <!-- A1-9 - Forgot -->
-<div id="place-A1-9" data-num="A1-9" data-original="FORGOT_LINK"></div>
+<div id="place-A1-9" data-num="A1-9" data-original="FORGOT_LINK" data-fingerprint="A1:A1-9:place-A1-9"></div>
 
 <!-- A1-10 - NewAccount -->
-<div id="place-A1-10" data-num="A1-10" data-original="CREATE_ACCOUNT"></div>
+<div id="place-A1-10" data-num="A1-10" data-original="CREATE_ACCOUNT" data-fingerprint="A1:A1-10:place-A1-10"></div>
 
 <!-- A1-5 - الموافقة -->
-<div id="place-A1-4-A1-5" data-num="A1-4,A1-5" data-original="TERMS_CHECK"></div>
+<div id="place-A1-4-A1-5" data-num="A1-4,A1-5" data-original="TERMS_CHECK" data-fingerprint="A1:A1-4,A1-5:place-A1-4-A1-5"></div>
 <!-- A1-11 - Enter -->
-<div id="place-A1-11" data-num="A1-11" data-original="BUTTON"></div>
+<div id="place-A1-11" data-num="A1-11" data-original="BUTTON" data-fingerprint="A1:A1-11:place-A1-11"></div>
 
 <!-- A1-12 - ضيف -->
 
 
-<div id="place-A1-12" data-num="A1-12" data-original="R25_GUEST"></div>
-<div id="place-A1-4" data-num="A1-4" data-original="TERMSHEET"></div>
+<div id="place-A1-12" data-num="A1-12" data-original="R25_GUEST" data-fingerprint="A1:A1-12:place-A1-12"></div>
+<div id="place-A1-4" data-num="A1-4" data-original="TERMSHEET" data-fingerprint="A1:A1-4:place-A1-4"></div>
 <!-- أي شاشة جديدة - تنده على الملفين دول أول ما تفتح -->
 <link rel="stylesheet" href="COLORS.css">
 <script src="salek-originals.js"></script>
@@ -403,5 +403,17 @@ salekNada();
 </script>
 
 <script>/*salekApplyStoredLang*/window.addEventListener('load',function(){setTimeout(function(){if(typeof applyLang==='function')applyLang();},300);});</script>
+<style>
+/* حجز أماكن A1 برقمها وبصمة مكانها */
+#place-A1-1{position:relative;z-index:2;min-height:28px;box-sizing:border-box}
+#place-B1{position:absolute;top:2mm;left:2mm;min-height:36px;box-sizing:border-box}
+#place-A1-0{position:absolute;top:8mm;left:50%;transform:translateX(-50%);width:200px;height:130px;box-sizing:border-box}
+#place-B1-B2-B3,#place-A1-4{width:0;height:0;margin:0;padding:0;box-sizing:border-box}
+#place-A1-9{width:100%;min-height:24px;margin:0;padding:0;box-sizing:border-box}
+#place-A1-10{width:100%;min-height:24px;margin:0;padding:0;box-sizing:border-box}
+#place-A1-4-A1-5{width:100%;min-height:44px;margin:0;padding:0;box-sizing:border-box}
+#place-A1-11{width:100%;min-height:44px;margin:0;padding:0;box-sizing:border-box}
+#place-A1-12{width:100%;min-height:40px;margin:0;padding:0;box-sizing:border-box}
+</style>
 </body>
 </html>
