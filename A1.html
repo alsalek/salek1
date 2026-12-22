@@ -61,7 +61,7 @@ html, body{ touch-action: manipulation; overscroll-behavior: none; -webkit-text-
 <style>
 #place-B1{position:absolute;top:2mm;left:2mm;}
 #place-A1-0{position:absolute;top:8mm;left:50%;transform:translateX(-50%);}
-#place-A1-6{margin-top:32mm;}
+
 </style>
 <script>
 var SALEK_NADA_LIST=[['TOP','place-A1-1'],['LANG_BTN','place-B1'],['LOGO','place-A1-0'],['PHONE','place-A1-6'],['PASSWORD','place-A1-7'],['FORGOT_LINK','place-A1-9'],['CREATE_ACCOUNT','place-A1-10'],['TERMS_CHECK','place-A1-4-A1-5'],['BUTTON','place-A1-11'],['R25_GUEST','place-A1-12'],['SHEET','place-B1-B2-B3'],['TERMSHEET','place-A1-4']];
@@ -290,11 +290,8 @@ document.addEventListener('touchmove', function(e){ if(e.touches.length > 1){ e.
 </style>
 
 <style>
-#phoneInput,#A1-B2{
-height:52px !important;
-min-height:52px !important;
-box-sizing:border-box !important;
-}
+#place-A1-6{width:100%;margin:32mm 0 0 0;padding:0;box-sizing:border-box}
+#place-A1-6 .phone-row{width:100%;height:52px;margin:0;padding:0;box-sizing:border-box}
 .a1-pass-box{
 width:44px !important;
 height:52px !important;
