@@ -180,7 +180,9 @@ function toggleShowPass(btn){
   var isPass = boxes[0].type === 'password';
   boxes.forEach(function(b){ b.type = isPass ? 'text' : 'password'; });
   btn.dataset.i18n = isPass ? 'hide' : 'show';
-btn.textContent = (typeof tr === 'function') ? tr(btn.dataset.i18n, isPass ? 'إخفاء' : 'إظهار') : (isPass ? 'إخفاء' : 'إظهار');
+  btn.setAttribute('data-ar', isPass ? 'إخفاء' : 'إظهار');
+  btn.textContent = isPass ? 'إخفاء' : 'إظهار';
+  if(typeof tarjemKoll==='function') tarjemKoll();
   btn.blur();
 }
 function openList(type){
