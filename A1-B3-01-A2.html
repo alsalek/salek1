@@ -131,12 +131,12 @@ box.appendChild(img);
 <div id="place-MSGBOX" data-original="MSGBOX"></div>
 <div id="place-A1-4" data-num="A1-4" data-original="TERMSHEET" data-fingerprint="A2:A1-4:place-A1-4"></div>
 <div id="place-B1-B2-B3" data-num="A1-B1,B2,B3" data-original="SHEET"></div>
-<script src="salek-originals.js?v=20261223-12"></script>
-<script src="salek-tarkeem.js?v=20261223-12"></script>
-<script src="salek-codes.js?v=20261223-12"></script>
-<script src="salek-lang.js?v=20261223-12"></script>
-<script src="salek-users.js?v=20261223-12"></script>
-<script src="salek-call.js?v=20261223-12"></script>
+<script src="salek-originals.js?v=20261223-13"></script>
+<script src="salek-tarkeem.js?v=20261223-13"></script>
+<script src="salek-codes.js?v=20261223-13"></script>
+<script src="salek-lang.js?v=20261223-13"></script>
+<script src="salek-users.js?v=20261223-13"></script>
+<script src="salek-call.js?v=20261223-13"></script>
 <script>
 // احتياطى: لو ملف الأصول عندك قديم، الأصول الناقصة تتعرف هنا بنفس رسمتها
 window.SALEK_DRAWINGS=window.SALEK_DRAWINGS||{};
@@ -282,5 +282,16 @@ function a2Register(){
  location.href='A1-B3-01-A2-A3.html';
 }
 </script>
-<div id="salekVer" style="position:fixed;top:2px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;color:#ff3b30;background:#fff;padding:1px 8px;border-radius:8px;z-index:99999">A2 v12</div></body>
+<div id="salekVer" style="position:fixed;top:2px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;color:#ff3b30;background:#fff;padding:1px 8px;border-radius:8px;z-index:99999">A2 v13</div><script>
+// إصلاحات جوه الشاشة: ترجمة ثابتة + دولة ولغة محفوظة
+window.SALEK_EN_FIXED={'دخول':'Login','إغلاق':'Close','إلغاء':'Cancel','أرسلى كود':'Send me a code','قائمة الأكواد':'Country codes','قائمة التسجيل':'Registration types','قائمة اللغات':'Languages','رقم الهاتف':'Phone number','كلمة السر':'Password','إظهار':'Show','إخفاء':'Hide','نسيت الباسورد':'Forgot password?','إنشاء حساب جديد':'Create a new account','موافق على':'I agree to the','الشروط والأحكام':'Terms and Conditions','دخول كضيف':'Login as guest','الاسم':'Name','رقم الأمان':'Security number','تسجيل عميل':'Customer registration','مكان الصورة اختياري، دوس على الدايرة':'Photo is optional, tap the circle','مكان الصورة اختيارى، دوس على الدايرة':'Photo is optional, tap the circle'};
+try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('salek_tr_en_')===0)localStorage.removeItem(k);});}catch(e){}
+if(typeof tarjemAutoCore==='function'&&!tarjemAutoCore._fixed){var _oldCore=tarjemAutoCore;tarjemAutoCore=function(txt,lang,apply){if(lang==='en'&&SALEK_EN_FIXED[txt]){apply(SALEK_EN_FIXED[txt]);return;}_oldCore(txt,lang,apply);};tarjemAutoCore._fixed=1;}
+setTimeout(function(){
+ try{var _l=localStorage.getItem('salek_lang');if(_l&&window.SALEK_ACCOUNT){SALEK_ACCOUNT.lang=SALEK_ACCOUNT.lang||{};SALEK_ACCOUNT.lang.code=_l;}}catch(e){}
+ try{var _c=localStorage.getItem('salek_country');var codes=(typeof SALEK_CODES!=='undefined'?SALEK_CODES:(typeof B2_CODES!=='undefined'?B2_CODES:[]));var found=codes.find(function(x){return x.code===_c;});if(found&&window.SALEK_ACCOUNT)SALEK_ACCOUNT.country=found;}catch(e){}
+ if(typeof salekInitPhonePass==='function')salekInitPhonePass();
+ if(typeof tarjemKoll==='function')tarjemKoll();
+},900);
+</script></body>
 </html>
