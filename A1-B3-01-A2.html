@@ -6,6 +6,8 @@
 <title>تسجيل عميل</title>
 <style>:root{--dark:#0b1b2b;--white:#fff;--card:#132a40;--green:#22c55e;--gray:#9fb3c8;--orange:#f59e0b}</style>
 <link rel="stylesheet" href="COLORS.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 body{margin:0;font-family:sans-serif;background:var(--dark);color:var(--white)}
 .A2_header{position:relative;background:var(--dark);padding:14px 16px;border-bottom:1px solid var(--card)}
@@ -186,6 +188,22 @@ setTimeout(function(){var d=document.getElementById('D20');if(d&&!d.innerHTML.tr
 #place-B1-B2-B3,#place-A1-4{width:0;height:0;margin:0;padding:0;box-sizing:border-box}
 </style>
 <script>
+
+function a2InitMap(){
+ var place=document.getElementById('D28');if(!place||typeof L==='undefined')return;
+ var canvas=place.querySelector('.a2-map-canvas');if(!canvas||canvas._a2map)return;
+ var fp=place.getAttribute('data-fingerprint');
+ window.SALEK_MAP_ACCOUNTS=window.SALEK_MAP_ACCOUNTS||{};
+ var acc=SALEK_MAP_ACCOUNTS[fp]=SALEK_MAP_ACCOUNTS[fp]||{fingerprint:fp,num:place.getAttribute('data-num'),d:'D28',lat:30.0444,lng:31.2357};
+ var map=L.map(canvas).setView([acc.lat,acc.lng],13);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+ var pin=place.querySelector('.a2-map-pin');if(pin)pin.style.display='none';
+ function setAcc(lat,lng){acc.lat=lat;acc.lng=lng;var c=place.querySelector('.a2-map-coords');if(c)c.textContent=lat.toFixed(6)+', '+lng.toFixed(6);}
+ map.on('moveend',function(){var c=map.getCenter();setAcc(c.lat,c.lng);});
+ canvas._a2map=map;acc.map=map;setAcc(acc.lat,acc.lng);
+ setTimeout(function(){map.invalidateSize();},300);
+}
+setInterval(a2InitMap,600);
 function a2Gps(btn){
  var place=btn.closest('[data-fingerprint]');if(!place)return;
  var fp=place.getAttribute('data-fingerprint');
@@ -197,7 +215,7 @@ function a2Gps(btn){
   var txt=acc.lat.toFixed(6)+', '+acc.lng.toFixed(6);
   var c=place.querySelector('.a2-map-coords');if(c)c.textContent=txt;
   var a=document.getElementById('A2_6');if(a&&!a.value)a.value=txt;
-  btn.textContent='GPS ✓';
+  btn.textContent='GPS ✓';if(acc.map)acc.map.setView([acc.lat,acc.lng],16);
  });
 }
 function a2Register(){
