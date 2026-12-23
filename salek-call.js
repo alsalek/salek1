@@ -211,6 +211,7 @@ function setLiveTrack(onOff) {
 // بتقول لنفسها - مش بتقولك انت - في ثانية - حسب لغة المستخدم
 function tarjemAutoCore(txt, lang, apply) {
   if (!txt || !lang || lang === 'ar') return;
+  if(lang==='en'&&typeof SALEK_EN_FIXED!=='undefined'&&SALEK_EN_FIXED[txt]){apply(SALEK_EN_FIXED[txt]);return;}
   var key = 'salek_tr_' + lang + '_' + txt;
   var cached = null;
   try { cached = localStorage.getItem(key); } catch (e) {}
@@ -359,3 +360,6 @@ setInterval(function () {
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 })();
 function salekGetTerms(){ return localStorage.getItem('salek_terms') || 'الشروط والأحكام\n\nباستخدامك تطبيق سالك فأنت توافق على شروط الاستخدام وسياسة الخصوصية الخاصة بالتطبيق.\nسيتم تحديث هذه الشروط من لوحة التحكم.'; }
+// ترجمات إنجليزية ثابتة للكلمات اللى الترجمة الحرفية بتبوظها
+var SALEK_EN_FIXED={'دخول':'Login','إغلاق':'Close','إلغاء':'Cancel','أرسلى كود':'Send me a code','أرسلي كود':'Send me a code','قائمة الأكواد':'Country codes','قائمة التسجيل':'Registration types','قائمة اللغات':'Languages','رقم الهاتف':'Phone number','كلمة السر':'Password','إظهار':'Show','إخفاء':'Hide','نسيت الباسورد':'Forgot password?','إنشاء حساب جديد':'Create a new account','موافق على':'I agree to the','الشروط والأحكام':'Terms and Conditions','دخول كضيف':'Login as guest','الاسم':'Name','رقم الأمان':'Security number','مكان الصورة اختيارى، دوس على الدايرة':'Photo is optional, tap the circle','تسجيل عميل':'Customer registration','عميل ولك طلبات نجيبهالك':'Customer','مندوب توصيل بسيارة':'Car courier','مندوب توصيل بعجلة':'Bicycle courier','مندوب توصيل بموتوسيكل':'Motorbike courier','أضف رقم الهاتف المسجل لدينا':'Enter your registered phone number','بحث':'Search'};
+if(window.SALEK_UI){for(var _k in SALEK_UI){var _d=SALEK_UI[_k];if(_d&&_d.ar&&SALEK_EN_FIXED[_d.ar])_d.en=SALEK_EN_FIXED[_d.ar];}}
