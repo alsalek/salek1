@@ -128,16 +128,17 @@ box.appendChild(img);
 <div id="D28" data-d="D28" data-num="A1-B3-01-A2-7" data-original="A2MAP" data-fingerprint="A2:A1-B3-01-A2-7:D28"></div>
 <div id="D29-D30" data-d="D29,D30" data-num="A1-5,A1-4" data-original="TERMS_CHECK" data-fingerprint="A2:A1-5,A1-4:D29-D30" style="margin:0 16px"></div>
 <div id="D31" data-d="D31" data-num="A1-B3-01-A2-8" data-original="A2REGISTER" data-fingerprint="A2:A1-B3-01-A2-8:D31"></div>
+<div id="place-MSGBOX" data-original="MSGBOX"></div>
 <div id="place-A1-4" data-num="A1-4" data-original="TERMSHEET" data-fingerprint="A2:A1-4:place-A1-4"></div>
 <div id="place-B1-B2-B3" data-num="A1-B1,B2,B3" data-original="SHEET"></div>
-<script src="salek-originals.js"</script>
-<script src="salek-tarkeem.js"</script>
+<script src="salek-originals.js"></script>
+<script src="salek-tarkeem.js"></script>
 <script src="salek-codes.js"></script>
 <script src="salek-lang.js"></script>
 <script src="salek-users.js"></script>
 <script src="salek-call.js"></script>
 <script>
-var A2_NADA=[['A2HEAD','D20'],['A2PHOTO','D22'],['A2NAME','D23'],['PHONE','D24'],['PASS','D25'],['SECURITY','D26'],['A2ADDRESS','D27'],['A2MAP','D28'],['TERMS_CHECK','D29-D30'],['A2REGISTER','D31'],['SHEET','place-B1-B2-B3'],['TERMSHEET','place-A1-4']];
+var A2_NADA=[['A2HEAD','D20'],['A2PHOTO','D22'],['A2NAME','D23'],['PHONE','D24'],['PASS','D25'],['SECURITY','D26'],['A2ADDRESS','D27'],['A2MAP','D28'],['TERMS_CHECK','D29-D30'],['A2REGISTER','D31'],['SHEET','place-B1-B2-B3'],['TERMSHEET','place-A1-4'],['MSGBOX','place-MSGBOX']];
 function a2Nada(){var done=true,red=false;for(var i=0;i<A2_NADA.length;i++){var p=document.getElementById(A2_NADA[i][1]);if(p&&!p.innerHTML.trim()){try{if(drawOriginal(A2_NADA[i][0],A2_NADA[i][1]))red=true;else done=false;}catch(e){done=false;}}}if(red&&typeof salekInitPhonePass==='function')salekInitPhonePass();return done;}
 function a2Hares(){
   a2Nada();
@@ -176,7 +177,7 @@ document.body.appendChild(d);
 var _b=document.querySelector('.A2_2');if(_b)_b.onclick=salekBackA2;
 </script>
 <script>
-setTimeout(function(){var d=document.getElementById('D20');if(d&&!d.innerHTML.trim()){var m=document.createElement('div');m.id='a2FallMsg';m.style.cssText='margin:20px 16px;padding:16px;border:2px solid #c00;border-radius:12px;color:#c00;background:#fff;font-size:17px;font-weight:700;text-align:center';m.textContent='A2 وقعت: ملف الأصول مش واصلها. اتأكد إن salek-originals.js في نفس مجلد A1 وA2';document.body.appendChild(m);}},1500);
+setTimeout(function(){var d=document.getElementById('D20');if(d&&!d.innerHTML.trim()){var m=document.createElement('div');m.id='a2FallMsg';m.style.cssText='margin:20px 16px;padding:16px;border:2px solid #c00;border-radius:12px;color:#c00;background:#fff;font-size:17px;font-weight:700;text-align:center';m.textContent='A2 وقعت: ملف الأصول مش واصلها. اتأكد إن salek-originals.js?v=1797988433 في نفس مجلد A1 وA2';document.body.appendChild(m);}},1500);
 </script>
 <style>
 /* حجز أماكن A2 برقمها وبصمة مكانها */
@@ -211,24 +212,24 @@ function a2InitMap(){
  var map=L.map(canvas).setView([acc.lat,acc.lng],13);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
  function setAcc(lat,lng){acc.lat=lat;acc.lng=lng;var c=place.querySelector('.a2-map-coords');if(c)c.textContent=lat.toFixed(6)+', '+lng.toFixed(6);}
- map.on('moveend',function(){var c=map.getCenter();setAcc(c.lat,c.lng);a2WriteAddress(acc);});
- canvas._a2map=map;acc.map=map;setAcc(acc.lat,acc.lng);
- setTimeout(function(){map.invalidateSize();},300);
+ map.on('move moveend',function(){var c=map.getCenter();setAcc(c.lat,c.lng);a2WriteAddress(acc);});
+ canvas._a2map=map;acc.map=map;setAcc(acc.lat,acc.lng);var cb=place.querySelector('.a2-map-coords');if(cb){cb.style.bottom='36px';}a2WriteAddress(acc);
+ setTimeout(function(){map.invalidateSize();},300);var gb=place.querySelector('button');if(gb&&!gb._bound){gb._bound=1;gb.addEventListener('click',function(e){e.stopPropagation();a2Gps(gb);});if(typeof L!=='undefined')L.DomEvent.disableClickPropagation(gb);}
 }
 setInterval(a2InitMap,600);
-function a2Gps(btn){
+function a2Gps(btn){btn.textContent='بيجيب مكانك...';
  var place=btn.closest('[data-fingerprint]');if(!place)return;
  var fp=place.getAttribute('data-fingerprint');
  window.SALEK_MAP_ACCOUNTS=window.SALEK_MAP_ACCOUNTS||{};
  var acc=SALEK_MAP_ACCOUNTS[fp]=SALEK_MAP_ACCOUNTS[fp]||{fingerprint:fp,num:place.getAttribute('data-num'),d:place.getAttribute('data-d'),lat:null,lng:null};
- if(!navigator.geolocation){alert('المتصفح مش بيدعم GPS');return;}
+ if(!navigator.geolocation){salekMsg('المتصفح مش بيدعم GPS');return;}
  navigator.geolocation.getCurrentPosition(function(pos){
   acc.lat=pos.coords.latitude;acc.lng=pos.coords.longitude;
   var txt=acc.lat.toFixed(6)+', '+acc.lng.toFixed(6);
   var c=place.querySelector('.a2-map-coords');if(c)c.textContent=txt;
   a2WriteAddress(acc);
   btn.textContent='GPS ✓';if(acc.map)acc.map.setView([acc.lat,acc.lng],16);
- },function(err){btn.textContent='GPS';alert('GPS مشتغلش: اسمح للمتصفح بالموقع وحاول تانى');},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+ },function(err){btn.textContent='GPS';salekMsg(err.code===1?'المتصفح حاجب الموقع عن الصفحة دى، اسمح له بالموقع من إعدادات الموقع':err.code===2?'المكان مش متاح دلوقتى، جرّب بره أو استنى شوية':'الGPS اتأخر، دوس تانى');},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 }
 function a2Register(){
  var name=(document.getElementById('A2_4')||{}).value||'';
@@ -236,11 +237,11 @@ function a2Register(){
  var pass=Array.from(document.querySelectorAll('.a1-pass-box')).map(function(b){return b.value;}).join('');
  var aman=Array.from(document.querySelectorAll('.a1-aman-box')).map(function(b){return b.value;}).join('');
  var addr=(document.getElementById('A2_6')||{}).value||'';
- if(!name.trim()){alert('اكتب الاسم');return;}
- if(phone.length!==getAllowedPhoneLength(phone)){alert('رقم الهاتف ناقص');return;}
- if(pass.length!==6){alert('كلمة السر لازم 6 أرقام');return;}
- if(aman.length!==4){alert('رقم الأمان لازم 4 أرقام');return;}
- if(!((document.getElementById('A1_5_Check')||{}).checked)){alert('وافق على الشروط والأحكام أولا');return;}
+ if(!name.trim()){salekMsg('اكتب الاسم');return;}
+ if(phone.length!==getAllowedPhoneLength(phone)){salekMsg('رقم الهاتف ناقص');return;}
+ if(pass.length!==6){salekMsg('كلمة السر لازم 6 أرقام');return;}
+ if(aman.length!==4){salekMsg('رقم الأمان لازم 4 أرقام');return;}
+ if(!((document.getElementById('A1_5_Check')||{}).checked)){salekMsg('وافق على الشروط والأحكام أولا');return;}
  salekSaveUser({name:name,phone:phone,pass:pass,security:aman,address:addr,b3:'A1-B3-01'});
  localStorage.setItem('salek_current_user',JSON.stringify({phone:phone,b3:'A1-B3-01'}));
  location.href='A1-B3-01-A2-A3.html';
