@@ -229,7 +229,12 @@ function a2Gps(btn){btn.textContent='بيجيب مكانك...';
   var c=place.querySelector('.a2-map-coords');if(c)c.textContent=txt;
   a2WriteAddress(acc);
   btn.textContent='GPS ✓';if(acc.map)acc.map.setView([acc.lat,acc.lng],16);
- },function(err){btn.textContent='GPS';salekMsg(err.code===1?'المتصفح حاجب الموقع عن الصفحة دى، اسمح له بالموقع من إعدادات الموقع':err.code===2?'المكان مش متاح دلوقتى، جرّب بره أو استنى شوية':'الGPS اتأخر، دوس تانى');},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+ },function(err){
+  fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(j){
+   if(j&&j.latitude){acc.lat=j.latitude;acc.lng=j.longitude;var txt=acc.lat.toFixed(6)+', '+acc.lng.toFixed(6);var c=place.querySelector('.a2-map-coords');if(c)c.textContent=txt;a2WriteAddress(acc);btn.textContent='GPS ✓';if(acc.map)acc.map.setView([acc.lat,acc.lng],15);salekMsg('المعاينة حاجبة موقع الجهاز، جبتلك مكان تقريبى من النت وحرك الخريطة بايدك للمكان الصح');}
+   else{btn.textContent='GPS';salekMsg('المكان مش واصل، حرك الخريطة بايدك للمكان الصح');}
+  }).catch(function(){btn.textContent='GPS';salekMsg('المكان مش واصل، حرك الخريطة بايدك للمكان الصح');});
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 }
 function a2Register(){
  var name=(document.getElementById('A2_4')||{}).value||'';
