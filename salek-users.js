@@ -1,6 +1,10 @@
 function salekNormPhone(p){
 p=String(p||'').replace(/\D/g,'');
-return p.startsWith('0')?p.slice(1):p;
+if(p.startsWith('00'))p=p.slice(2);
+if(p.startsWith('966')&&p.length>9)p=p.slice(3);
+if(p.startsWith('20')&&p.length>10)p=p.slice(2);
+if(p.startsWith('0'))p=p.slice(1);
+return p;
 }
 function salekGetUsers(){
 try{ return JSON.parse(localStorage.getItem('salek_users')||'[]'); }catch(e){ return []; }
