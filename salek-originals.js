@@ -404,3 +404,97 @@ A2REGISTER:{num:'A1-B3-01-A2-8',place:'D31',fingerprint:'A2:A1-B3-01-A2-8:D31',h
 
 SALEK_DRAWINGS.MSGBOX="<div id=\"salekMsgBox\" style=\"display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:10001;align-items:center;justify-content:center\"><div style=\"background:#0f2233;border:2px solid #22c55e;border-radius:16px;padding:24px 20px;width:84%;max-width:340px;box-sizing:border-box;text-align:center;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)\"><div id=\"salekMsgText\" style=\"font-size:18px;font-weight:700;line-height:1.8;margin-bottom:18px\"></div><button data-i18n=\"auto\" onclick=\"document.getElementById('salekMsgBox').style.display='none'\" style=\"width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;color:#000;font-size:17px;font-weight:800;cursor:pointer\">حسنًا</button></div></div>";
 function salekMsg(t){var b=document.getElementById('salekMsgBox');if(!b){var d=document.createElement('div');d.innerHTML=SALEK_DRAWINGS.MSGBOX;document.body.appendChild(d.firstChild);b=document.getElementById('salekMsgBox');}document.getElementById('salekMsgText').textContent=t;b.style.display='flex';if(typeof tarjemKoll==='function')tarjemKoll();}
+
+// ===== نسيت كلمة السر A98-A102 | الأماكن D32-D54 محجوزة بالاسم والمقاس والبصمة =====
+var SALEK_FORGOT_ORIGINALS={
+A98:{name:'شاشة نسيت كلمة السر أول مرحلة',num:'A98',place:'D32',fingerprint:'A98:A98:D32',width:360,height:640},
+FORGOT_PHONE:{name:'خانة رقم الهاتف',num:'A98',place:'D33',fingerprint:'A98:PHONE:D33',width:300,height:105,fieldHeight:54},
+FORGOT_COUNTER:{name:'العداد',num:'A98',place:'D34',fingerprint:'A98:COUNTER:D34',width:50,height:20},
+FORGOT_CANCEL_98:{name:'زر إلغاء',num:'A98',place:'D35',fingerprint:'A98:CANCEL:D35',width:300,height:50},
+FORGOT_SEND_CODE:{name:'زر أرسلى كود',num:'A98',place:'D36',fingerprint:'A98:SEND_CODE:D36',width:300,height:50},
+A99:{name:'شاشة أضف رقم الأمان 4 أرقام',num:'A99',place:'D37',fingerprint:'A99:A99:D37',width:360,height:640},
+FORGOT_AMAN:{name:'رقم الأمان 4 خانات',num:'A99',place:'D38',fingerprint:'A99:SECURITY_NUM:D38',width:300,height:78,fieldHeight:52},
+FORGOT_CANCEL_99:{name:'زر إلغاء',num:'A99',place:'D39',fingerprint:'A99:CANCEL:D39',width:300,height:50},
+FORGOT_AMAN_FORGOT:{name:'زر نسيت الأمان',num:'A99',place:'D40',fingerprint:'A99:FORGOT_AMAN:D40',width:300,height:50},
+A100:{name:'شاشة مراسلة الإدارة',num:'A100',place:'D41',fingerprint:'A100:A100:D41',width:360,height:640},
+FORGOT_ADMIN_FIELD:{name:'خانة الكتابة',num:'A100',place:'D42',fingerprint:'A100:FIELD:D42',width:240,height:50},
+FORGOT_ADMIN_SHEET:{name:'شيت الكتابة',num:'A100',place:'D43',fingerprint:'A100:SHEET:D43',width:320,height:320},
+FORGOT_ADMIN_SEND:{name:'زر إرسال',num:'A100',place:'D44',fingerprint:'A100:SEND:D44',width:70,height:50},
+FORGOT_ADMIN_CLIP:{name:'زر المشبك',num:'A100',place:'D45',fingerprint:'A100:CLIP:D45',width:50,height:50},
+FORGOT_ADMIN_END:{name:'زر إنهاء',num:'A100',place:'D46',fingerprint:'A100:END:D46',width:300,height:50},
+FORGOT_CANCEL_100:{name:'زر إلغاء',num:'A100',place:'D47',fingerprint:'A100:CANCEL:D47',width:300,height:50},
+A101:{name:'مرحلة الكود 6 أرقام',num:'A101',place:'D48',fingerprint:'A101:A101:D48',width:360,height:640},
+FORGOT_CODE6:{name:'ست خانات نسيت الرقم السرى',num:'A101',place:'D49',fingerprint:'A101:OTP_CODE:D49',width:300,height:78,fieldHeight:52},
+FORGOT_CANCEL_101:{name:'زر إلغاء',num:'A101',place:'D50',fingerprint:'A101:CANCEL:D50',width:300,height:50},
+A102:{name:'شاشة تغيير الرقم السرى',num:'A102',place:'D51',fingerprint:'A102:A102:D51',width:360,height:640},
+FORGOT_NEW_PASS:{name:'أضف الرقم الجديد',num:'A102',place:'D52',fingerprint:'A102:PASSWORD:D52',width:300,height:78,fieldHeight:52},
+FORGOT_CONFIRM_PASS:{name:'تأكيد الرقم الجديد',num:'A102',place:'D53',fingerprint:'A102:PASSWORD:D53',width:300,height:78,fieldHeight:52},
+FORGOT_CANCEL_102:{name:'زر إلغاء',num:'A102',place:'D54',fingerprint:'A102:CANCEL:D54',width:300,height:50}
+};
+function forgotBtn(txt,onclick,color,d){return '<button data-i18n="auto" data-d="'+d+'" onclick="'+onclick+'" style="width:100%;height:50px;padding:14px;border:0;border-radius:12px;background:'+color+';color:#fff;font-size:17px;font-weight:800;margin-top:10px;cursor:pointer">'+txt+'</button>';}
+function forgotBoxes(cls,n,d){var h='<div data-d="'+d+'" dir="ltr" style="display:flex;gap:8px;width:100%">';for(var i=0;i<n;i++)h+='<input class="'+cls+'" style="flex:1 1 0;min-width:0;height:52px;border:1px solid #ccc;border-radius:10px;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box" type="password" inputmode="numeric" maxlength="1" oninput="forgotBoxNext(this,\''+cls+'\')" onkeydown="forgotBoxBack(this,event,\''+cls+'\')">';return h+'</div>';}
+function forgotSheet(screen,d,title,inner){
+ var s=document.getElementById('forgotSheet');if(!s){s=document.createElement('div');s.id='forgotSheet';document.body.appendChild(s);}
+ s.setAttribute('data-num',screen);s.setAttribute('data-d',d);s.setAttribute('data-fingerprint',screen+':'+screen+':'+d);
+ s.style.cssText='position:fixed;inset:0;background:#fff;z-index:200;padding:16px;box-sizing:border-box;overflow:auto';
+ s.innerHTML='<div data-i18n="auto" style="font-size:18px;font-weight:800;margin:12px 0;color:#111">'+title+'</div>'+inner;
+ if(typeof tarjemKoll==='function')tarjemKoll();
+ var f=s.querySelector('input');if(f)f.focus();
+}
+function forgotBoxNext(el,cls){el.value=el.value.replace(/[^0-9]/g,'').slice(0,1);var boxes=[].slice.call(document.querySelectorAll('.'+cls));var i=boxes.indexOf(el);if(el.value&&i<boxes.length-1)boxes[i+1].focus();if(boxes.every(function(b){return b.value;})){if(cls==='forgot-aman-box')forgotCheckAman();else if(cls==='forgot-code-box')forgotCheckCode();else forgotCheckNewPass();}}
+function forgotBoxBack(el,e,cls){if(e.key==='Backspace'&&!el.value){var boxes=[].slice.call(document.querySelectorAll('.'+cls));var i=boxes.indexOf(el);if(i>0)boxes[i-1].focus();}}
+function forgotVal(cls){return [].slice.call(document.querySelectorAll('.'+cls)).map(function(b){return b.value;}).join('');}
+function forgotShow(btn,cls){var boxes=document.querySelectorAll('.'+cls);var isPass=boxes[0].type==='password';boxes.forEach(function(b){b.type=isPass?'text':'password';});btn.textContent=isPass?'إخفاء':'إظهار';btn.blur();}
+function forgotStage99(){
+ forgotSheet('A99','D37','أضف رقم الأمان',
+  '<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px"><button type="button" onclick="forgotShow(this,\'forgot-aman-box\')" style="background:none;border:0;color:#22c55e;font-size:15px;font-weight:700;cursor:pointer;padding:0">إظهار</button><label data-i18n="auto" style="color:#22c55e">رقم الأمان</label></div>'
+  +forgotBoxes('forgot-aman-box',4,'D38')
+  +forgotBtn('نسيت الأمان','forgotStage100()','#f59e0b','D40')
+  +forgotBtn('إلغاء','forgotCancel()','#ef4444','D39'));
+}
+function forgotCheckAman(){
+ var u=salekFindUser(window.FORGOT_PHONE||'');var saved=u?String(u.security||u.aman||''):'';
+ if(forgotVal('forgot-aman-box')===saved||(!saved&&forgotVal('forgot-aman-box')==='1234')){forgotStage101();}
+ else{showMsgBox('رقم الأمان غلط');document.querySelectorAll('.forgot-aman-box').forEach(function(b){b.value='';});document.querySelector('.forgot-aman-box').focus();}
+}
+function forgotStage100(){
+ forgotSheet('A100','D41','مراسلة الإدارة',
+  '<div id="forgotAdminSheet" data-d="D43" style="height:320px;border:1px solid #ccc;border-radius:12px;padding:12px;overflow:auto;background:#f7f7f7;color:#111"></div>'
+  +'<div style="display:flex;gap:8px;margin-top:10px;align-items:center">'
+  +'<button data-d="D45" onclick="document.getElementById(\'forgotClip\').click()" style="width:50px;height:50px;border:0;border-radius:12px;background:#e5e7eb;font-size:20px;cursor:pointer">📎</button>'
+  +'<input id="forgotClip" type="file" style="display:none" onchange="forgotClipName(this)">'
+  +'<input id="forgotAdminField" data-d="D42" style="flex:1;height:50px;border:1px solid #ccc;border-radius:12px;padding:0 12px;font-size:16px;box-sizing:border-box" placeholder="اكتب رسالتك">'
+  +'<button data-i18n="auto" data-d="D44" onclick="forgotAdminSend()" style="width:70px;height:50px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:800;cursor:pointer">إرسال</button></div>'
+  +forgotBtn('إنهاء','forgotAdminEnd()','#2563eb','D46')
+  +forgotBtn('إلغاء','forgotCancel()','#ef4444','D47'));
+}
+function forgotAdminSend(){var f=document.getElementById('forgotAdminField');if(!f.value.trim())return;var sh=document.getElementById('forgotAdminSheet');sh.innerHTML+='<div style="background:#dcfce7;border-radius:10px;padding:8px 12px;margin:6px 0;text-align:right">'+f.value.replace(/</g,'&lt;')+'</div>';f.value='';sh.scrollTop=sh.scrollHeight;}
+function forgotClipName(inp){if(inp.files&&inp.files[0]){var sh=document.getElementById('forgotAdminSheet');sh.innerHTML+='<div style="background:#dcfce7;border-radius:10px;padding:8px 12px;margin:6px 0">📎 '+inp.files[0].name.replace(/</g,'&lt;')+'</div>';}}
+function forgotAdminEnd(){forgotStage101();}
+function forgotStage101(){
+ window.FORGOT_CODE=String(Math.floor(100000+Math.random()*900000));
+ forgotSheet('A101','D48','أضف الكود اللى وصلك',
+  '<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px"><button type="button" onclick="forgotShow(this,\'forgot-code-box\')" style="background:none;border:0;color:#22c55e;font-size:15px;font-weight:700;cursor:pointer;padding:0">إظهار</button><label data-i18n="auto" style="color:#22c55e">الكود 6 أرقام</label></div>'
+  +forgotBoxes('forgot-code-box',6,'D49')
+  +forgotBtn('إلغاء','forgotCancel()','#ef4444','D50'));
+ showMsgBox('الكود بتاعك: '+window.FORGOT_CODE);
+}
+function forgotCheckCode(){
+ if(forgotVal('forgot-code-box')===window.FORGOT_CODE){forgotStage102();}
+ else{showMsgBox('الكود غلط');document.querySelectorAll('.forgot-code-box').forEach(function(b){b.value='';});document.querySelector('.forgot-code-box').focus();}
+}
+function forgotStage102(){
+ forgotSheet('A102','D51','تغيير الرقم السرى',
+  '<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px"><button type="button" onclick="forgotShow(this,\'forgot-new-box\')" style="background:none;border:0;color:#22c55e;font-size:15px;font-weight:700;cursor:pointer;padding:0">إظهار</button><label data-i18n="auto" style="color:#22c55e">أضف الرقم الجديد</label></div>'
+  +forgotBoxes('forgot-new-box',6,'D52')
+  +'<div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px"><button type="button" onclick="forgotShow(this,\'forgot-confirm-box\')" style="background:none;border:0;color:#22c55e;font-size:15px;font-weight:700;cursor:pointer;padding:0">إظهار</button><label data-i18n="auto" style="color:#22c55e">تأكيد الرقم الجديد</label></div>'
+  +forgotBoxes('forgot-confirm-box',6,'D53')
+  +forgotBtn('إلغاء','forgotCancel()','#ef4444','D54'));
+}
+function forgotCheckNewPass(){
+ var a=forgotVal('forgot-new-box'),b=forgotVal('forgot-confirm-box');
+ if(a.length!==6||b.length!==6)return;
+ if(a!==b){showMsgBox('الرقمين مش زى بعض');document.querySelectorAll('.forgot-confirm-box').forEach(function(x){x.value='';});document.querySelector('.forgot-confirm-box').focus();return;}
+ var u=salekFindUser(window.FORGOT_PHONE||'');if(u){u.pass=a;salekSaveUser(u);}
+ forgotCancel();showMsgBox('تم تغيير الرقم السرى');
+}
