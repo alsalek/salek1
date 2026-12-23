@@ -197,7 +197,6 @@ function a2InitMap(){
  var acc=SALEK_MAP_ACCOUNTS[fp]=SALEK_MAP_ACCOUNTS[fp]||{fingerprint:fp,num:place.getAttribute('data-num'),d:'D28',lat:30.0444,lng:31.2357};
  var map=L.map(canvas).setView([acc.lat,acc.lng],13);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
- var pin=place.querySelector('.a2-map-pin');if(pin)pin.style.display='none';
  function setAcc(lat,lng){acc.lat=lat;acc.lng=lng;var c=place.querySelector('.a2-map-coords');if(c)c.textContent=lat.toFixed(6)+', '+lng.toFixed(6);}
  map.on('moveend',function(){var c=map.getCenter();setAcc(c.lat,c.lng);});
  canvas._a2map=map;acc.map=map;setAcc(acc.lat,acc.lng);
