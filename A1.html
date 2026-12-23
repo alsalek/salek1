@@ -52,12 +52,12 @@ html, body{ touch-action: manipulation; overscroll-behavior: none; -webkit-text-
 <div id="place-A1-4" data-num="A1-4" data-original="TERMSHEET" data-fingerprint="A1:A1-4:place-A1-4"></div>
 <!-- أي شاشة جديدة - تنده على الملفين دول أول ما تفتح -->
 <link rel="stylesheet" href="COLORS.css">
-<script src="salek-originals.js?v=20261223-20"></script>
-<script src="salek-tarkeem.js?v=20261223-20"></script>
-<script src="salek-codes.js?v=20261223-20"></script>
-<script src="salek-lang.js?v=20261223-20"></script>
-<script src="salek-users.js?v=20261223-20"></script>
-<script src="salek-call.js?v=20261223-20"></script>
+<script src="salek-originals.js?v=20261223-21"></script>
+<script src="salek-tarkeem.js?v=20261223-21"></script>
+<script src="salek-codes.js?v=20261223-21"></script>
+<script src="salek-lang.js?v=20261223-21"></script>
+<script src="salek-users.js?v=20261223-21"></script>
+<script src="salek-call.js?v=20261223-21"></script>
 <style>
 #place-B1{position:absolute;top:2mm;left:2mm;}
 #place-A1-0{position:absolute;top:8mm;left:50%;transform:translateX(-50%);}
@@ -415,7 +415,7 @@ salekNada();
 #place-A1-11{width:100%;min-height:44px;margin:0;padding:0;box-sizing:border-box}
 #place-A1-12{width:100%;min-height:40px;margin:0;padding:0;box-sizing:border-box}
 </style>
-<div id="salekVer" style="position:fixed;top:2px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;color:#ff3b30;background:#fff;padding:1px 8px;border-radius:8px;z-index:99999">A1 v19</div><script>window.addEventListener('popstate',function(){var s=document.getElementById('forgotSheet');if(s){s.remove();}});</script><script>
+<div id="salekVer" style="position:fixed;top:2px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;color:#ff3b30;background:#fff;padding:1px 8px;border-radius:8px;z-index:99999">A1 v20</div><script>window.addEventListener('popstate',function(){var s=document.getElementById('forgotSheet');if(s){s.remove();}});</script><script>
 // إصلاحات جوه الشاشة: ترجمة ثابتة + دولة ولغة محفوظة
 window.SALEK_EN_FIXED={'دخول':'Login','إغلاق':'Close','إلغاء':'Cancel','أرسلى كود':'Send me a code','قائمة الأكواد':'Country codes','قائمة التسجيل':'Registration types','قائمة اللغات':'Languages','رقم الهاتف':'Phone number','كلمة السر':'Password','إظهار':'Show','إخفاء':'Hide','نسيت الباسورد':'Forgot password?','إنشاء حساب جديد':'Create a new account','موافق على':'I agree to the','الشروط والأحكام':'Terms and Conditions','دخول كضيف':'Login as guest','الاسم':'Name','رقم الأمان':'Security number','تسجيل عميل':'Customer registration','مكان الصورة اختياري، دوس على الدايرة':'Photo is optional, tap the circle','مكان الصورة اختيارى، دوس على الدايرة':'Photo is optional, tap the circle'};
 try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('salek_tr_en_')===0)localStorage.removeItem(k);});}catch(e){}
@@ -463,5 +463,25 @@ document.addEventListener('click',function(e){
   try{forgotSendCode();}catch(err){if(typeof showMsgBox==='function')showMsgBox('رقم الهاتف ناقص');}
  }
 },true);
+</script><script>
+// العداد هو الحكم: لو العداد مكتمل يبقى الرقم مكتمل
+window.forgotAllowed=function(v){
+ var c=document.getElementById('forgotPhoneCounter');
+ if(c){var m=c.textContent.match(/\/\s*(\d+)/);if(m)return parseInt(m[1],10);}
+ var need=(typeof getCountryLen==='function')?getCountryLen((window.FORGOT_ACCOUNT&&window.FORGOT_ACCOUNT.country)||SALEK_ACCOUNT.country):9;
+ return (v&&v.charAt(0)==='0')?need+1:need;
+};
+</script><script>
+// لو العداد مكتمل ابعت، متقولش ناقص
+window.forgotSendCode=function(){
+ var inp=document.getElementById('forgotPhoneInput');
+ var phone=inp.value.replace(/\D/g,'');
+ var c=document.getElementById('forgotPhoneCounter');
+ var complete=false;
+ if(c){var m=c.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(m)complete=(m[1]===m[2]&&m[2]!=='0');}
+ if(!complete&&phone.length!==forgotAllowed(phone)){showMsgBox('رقم الهاتف ناقص');return;}
+ if(!salekFindUser(phone)){showMsgBox('رقمك غير مسجل لدينا');return;}
+ FORGOT_PHONE=phone;window.FORGOT_ACCOUNT.phone=phone;forgotStage99();
+};
 </script></body>
 </html>
