@@ -51,11 +51,8 @@ return SALEK_ORIGINALS[name];
 var SALEK_CALLS = [];
 var SALEK_CALL_COUNT = {};
 
-// SALEK_LANG_FIXED: اللغة المختارة ثابتة على التطبيق كله، متتغيرش غير بيد المستخدم
-try{var _sl=localStorage.getItem('salek_lang');if(_sl){window.SALEK_ACCOUNT=window.SALEK_ACCOUNT||{};SALEK_ACCOUNT.lang=SALEK_ACCOUNT.lang||{};if(!SALEK_ACCOUNT.lang.code)SALEK_ACCOUNT.lang.code=_sl;}}catch(e){}
 function getLang() {
   if (typeof SALEK_ACCOUNT !== "undefined" && SALEK_ACCOUNT.lang && SALEK_ACCOUNT.lang.code) return String(SALEK_ACCOUNT.lang.code).toLowerCase();
-  try{var _l=localStorage.getItem('salek_lang');if(_l)return String(_l).toLowerCase();}catch(e){}
   return "ar";
 }
 // استدعاء اصل - نسخة بنفس المواصفات
@@ -211,7 +208,6 @@ function setLiveTrack(onOff) {
 // بتقول لنفسها - مش بتقولك انت - في ثانية - حسب لغة المستخدم
 function tarjemAutoCore(txt, lang, apply) {
   if (!txt || !lang || lang === 'ar') return;
-  if(lang==='en'&&typeof SALEK_EN_FIXED!=='undefined'&&SALEK_EN_FIXED[txt]){apply(SALEK_EN_FIXED[txt]);return;}
   var key = 'salek_tr_' + lang + '_' + txt;
   var cached = null;
   try { cached = localStorage.getItem(key); } catch (e) {}
@@ -327,7 +323,7 @@ setInterval(function () {
 // من غير علامة data-i18n ومن غير قاموس - الكود يفضل عربي - الظاهر بس هو اللي يترجم
 (function(){
   var AR=/[\u0600-\u06FF]/, old=tarjemKoll;
-  function curLang(){try{if(typeof SALEK_ACCOUNT!=='undefined'&&SALEK_ACCOUNT.lang&&SALEK_ACCOUNT.lang.code)return String(SALEK_ACCOUNT.lang.code).toLowerCase().slice(0,2);}catch(e){}try{var _l2=localStorage.getItem('salek_lang');if(_l2)return String(_l2).toLowerCase().slice(0,2);}catch(e){}return 'ar';}
+  function curLang(){try{if(typeof SALEK_ACCOUNT!=='undefined'&&SALEK_ACCOUNT.lang&&SALEK_ACCOUNT.lang.code)return String(SALEK_ACCOUNT.lang.code).toLowerCase().slice(0,2);}catch(e){}return 'ar';}
   function skip(el){while(el&&el!==document.body){var t=(el.tagName||'').toUpperCase();if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA'||t==='NOSCRIPT')return true;if(el.getAttribute&&(el.hasAttribute('data-no-tr')||el.hasAttribute('data-country')))return true;if(el.isContentEditable)return true;el=el.parentElement;}return false;}
   function trText(node,lang){var cur=node.nodeValue||'';
     if(node.__a&&cur!==node.__a){node.__ar=null;node.__l=null;}
@@ -359,7 +355,4 @@ setInterval(function () {
     soon();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 })();
-function salekGetTerms(){ return localStorage.getItem('salek_terms') || 'الشروط والأحكام\n\nباستخدامك تطبيق سالك فأنت توافق على شروط الاستخدام وسياسة الخصوصية الخاصة بالتطبيق.\nسيتم تحديث هذه الشروط من لوحة التحكم.'; }
-// ترجمات إنجليزية ثابتة للكلمات اللى الترجمة الحرفية بتبوظها
-var SALEK_EN_FIXED={'دخول':'Login','إغلاق':'Close','إلغاء':'Cancel','أرسلى كود':'Send me a code','أرسلي كود':'Send me a code','قائمة الأكواد':'Country codes','قائمة التسجيل':'Registration types','قائمة اللغات':'Languages','رقم الهاتف':'Phone number','كلمة السر':'Password','إظهار':'Show','إخفاء':'Hide','نسيت الباسورد':'Forgot password?','إنشاء حساب جديد':'Create a new account','موافق على':'I agree to the','الشروط والأحكام':'Terms and Conditions','دخول كضيف':'Login as guest','الاسم':'Name','رقم الأمان':'Security number','مكان الصورة اختيارى، دوس على الدايرة':'Photo is optional, tap the circle','تسجيل عميل':'Customer registration','عميل ولك طلبات نجيبهالك':'Customer','مندوب توصيل بسيارة':'Car courier','مندوب توصيل بعجلة':'Bicycle courier','مندوب توصيل بموتوسيكل':'Motorbike courier','أضف رقم الهاتف المسجل لدينا':'Enter your registered phone number','بحث':'Search'};
-if(window.SALEK_UI){for(var _k in SALEK_UI){var _d=SALEK_UI[_k];if(_d&&_d.ar&&SALEK_EN_FIXED[_d.ar])_d.en=SALEK_EN_FIXED[_d.ar];}}
+function salekGetTerms(){ return localStorage.getItem('salek_terms') || ''; }
