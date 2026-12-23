@@ -307,3 +307,23 @@ TERMSHEET:{num:'A1-4',place:'place-A1-4',fingerprint:'A1:A1-4:place-A1-4',height
 function salekApplyStoredLang(){try{var c=localStorage.getItem('salek_lang');if(!c)return;window.SALEK_ACCOUNT=window.SALEK_ACCOUNT||{};SALEK_ACCOUNT.lang=SALEK_ACCOUNT.lang||{};SALEK_ACCOUNT.lang.code=c;document.documentElement.lang=c;document.documentElement.dir=(c==='ar'||c==='ur')?'rtl':'ltr';if(typeof applyLang==='function')applyLang();else if(typeof tarjemKoll==='function')tarjemKoll();}catch(e){}}
 window.addEventListener('DOMContentLoaded',function(){setTimeout(salekApplyStoredLang,50);});
 window.addEventListener('pageshow',function(){setTimeout(salekApplyStoredLang,50);});
+
+SALEK_DRAWINGS.A2ADDRESS="<div class=\"A2_4_wrap\"><div class=\"A2_4_label\" data-i18n=\"auto\">العنوان</div><input class=\"A2_4\" id=\"A2_6\" data-num=\"A1-B3-01-A2-6\" type=\"text\"></div>";
+SALEK_DRAWINGS.A2MAP="<div id=\"A1-B3-01-A2-7\" data-num=\"A1-B3-01-A2-7\" style=\"position:relative;height:220px;margin:18px 16px 0;border-radius:12px;background:#132a40;border:1px solid #22c55e;overflow:hidden\"><div style=\"position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);font-size:40px\" class=\"a2-map-pin\">📍</div><div class=\"a2-map-coords\" style=\"position:absolute;bottom:10px;inset-inline-start:10px;color:#fff;font-size:13px;direction:ltr\"></div><button type=\"button\" onclick=\"a2Gps(this)\" style=\"position:absolute;bottom:10px;inset-inline-end:10px;background:#22c55e;color:#000;border:0;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer\">GPS</button></div>";
+SALEK_DRAWINGS.A2REGISTER="<button id=\"A1-B3-01-A2-8\" data-num=\"A1-B3-01-A2-8\" data-i18n=\"auto\" onclick=\"a2Register()\" style=\"display:block;width:200px;padding:10px 0;font-size:17px;font-weight:800;border-radius:10px;margin:18px auto 30px;background:#22c55e;color:#000;border:none;cursor:pointer\">تسجيل</button>";
+SALEK_DRAWINGS.SECURITY=SALEK_DRAWINGS.SECURITY_NUM;
+if(typeof window!=='undefined'&&!window.openTermsModal){window.A1_5_AGREE=false;window.A1_5_toggleAgree=function(){var c=document.getElementById('A1_5_Check');window.A1_5_AGREE=!!(c&&c.checked);};window.openTermsModal=function(){var t=document.getElementById('termsText');if(t){t.style.whiteSpace='pre-wrap';t.textContent=(typeof salekGetTerms==='function'?salekGetTerms():'');}var s=document.getElementById('termsSheet');if(s)s.classList.add('open');if(typeof tarjemKoll==='function')tarjemKoll();};}
+// أصول A2 برقمها ومكانها وبصمة مكانها ومقاساتها
+var SALEK_A2_ORIGINALS={
+A2HEAD:{num:'A1-B3-01-A2-1',place:'D20',fingerprint:'A2:A1-B3-01-A2-1:D20',height:56},
+A2BACK:{num:'A1-B3-01-A2-2',place:'D20',fingerprint:'A2:A1-B3-01-A2-2:D21',height:36},
+A2PHOTO:{num:'A1-B3-01-A2-3',place:'D22',fingerprint:'A2:A1-B3-01-A2-3:D22',width:110,height:140},
+A2NAME:{num:'A1-B3-01-A2-4',place:'D23',fingerprint:'A2:A1-B3-01-A2-4:D23',height:86,fieldHeight:54},
+PHONE:{num:'A1-6',place:'D24',fingerprint:'A2:A1-6:D24',height:105,fieldHeight:54},
+PASS:{num:'A1-7',place:'D25',fingerprint:'A2:A1-7:D25',height:78,fieldHeight:52},
+SECURITY:{num:'A1-B3-01-A2-5',place:'D26',fingerprint:'A2:A1-B3-01-A2-5:D26',height:78,fieldHeight:52},
+A2ADDRESS:{num:'A1-B3-01-A2-6',place:'D27',fingerprint:'A2:A1-B3-01-A2-6:D27',height:86,fieldHeight:54},
+A2MAP:{num:'A1-B3-01-A2-7',place:'D28',fingerprint:'A2:A1-B3-01-A2-7:D28',height:238},
+TERMS_CHECK:{num:'A1-5,A1-4',place:'D29-D30',fingerprint:'A2:A1-5,A1-4:D29-D30',height:44},
+A2REGISTER:{num:'A1-B3-01-A2-8',place:'D31',fingerprint:'A2:A1-B3-01-A2-8:D31',height:44}
+};
