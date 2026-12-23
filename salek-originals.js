@@ -333,7 +333,7 @@ if(place){
  if(q('#A1-2'))q('#A1-2').textContent=nm2;
  var pi=q('#phoneInput');if(pi){pi.value='';}
  salekCounterFor(place,acc);
- if(!document.querySelectorAll('[data-original="PHONE"]').length||place===document.querySelector('[data-original="PHONE"]'))SALEK_ACCOUNT.country=c;
+ var _fp=place.getAttribute('data-fingerprint')||'';if(_fp.indexOf('A1:')===0){SALEK_ACCOUNT.country=c;updateHeader();}
  closeList();return;
 }
 SALEK_ACCOUNT.country=c;
