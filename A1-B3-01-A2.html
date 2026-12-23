@@ -7,7 +7,7 @@
 <style>:root{--dark:#0b1b2b;--white:#fff;--card:#132a40;--green:#22c55e;--gray:#9fb3c8;--orange:#f59e0b}</style>
 <link rel="stylesheet" href="COLORS.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <style>
 body{margin:0;font-family:sans-serif;background:var(--dark);color:var(--white)}
 .A2_header{position:relative;background:var(--dark);padding:14px 16px;border-bottom:1px solid var(--card)}
@@ -131,12 +131,12 @@ box.appendChild(img);
 <div id="place-MSGBOX" data-original="MSGBOX"></div>
 <div id="place-A1-4" data-num="A1-4" data-original="TERMSHEET" data-fingerprint="A2:A1-4:place-A1-4"></div>
 <div id="place-B1-B2-B3" data-num="A1-B1,B2,B3" data-original="SHEET"></div>
-<script src="salek-originals.js?v=20261223-16"></script>
-<script src="salek-tarkeem.js?v=20261223-16"></script>
-<script src="salek-codes.js?v=20261223-16"></script>
-<script src="salek-lang.js?v=20261223-16"></script>
-<script src="salek-users.js?v=20261223-16"></script>
-<script src="salek-call.js?v=20261223-16"></script>
+<script src="salek-originals.js?v=20261223-17"></script>
+<script src="salek-tarkeem.js?v=20261223-17"></script>
+<script src="salek-codes.js?v=20261223-17"></script>
+<script src="salek-lang.js?v=20261223-17"></script>
+<script src="salek-users.js?v=20261223-17"></script>
+<script src="salek-call.js?v=20261223-17"></script>
 <script>
 // احتياطى: لو ملف الأصول عندك قديم، الأصول الناقصة تتعرف هنا بنفس رسمتها
 window.SALEK_DRAWINGS=window.SALEK_DRAWINGS||{};
@@ -282,7 +282,7 @@ function a2Register(){
  location.href='A1-B3-01-A2-A3.html';
 }
 </script>
-<div id="salekVer" style="position:fixed;top:2px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;color:#ff3b30;background:#fff;padding:1px 8px;border-radius:8px;z-index:99999">A2 v16</div><script>
+<div id="salekVer" style="position:fixed;top:2px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;color:#ff3b30;background:#fff;padding:1px 8px;border-radius:8px;z-index:99999">A2 v17</div><script>
 // إصلاحات جوه الشاشة: ترجمة ثابتة + دولة ولغة محفوظة
 window.SALEK_EN_FIXED={'دخول':'Login','إغلاق':'Close','إلغاء':'Cancel','أرسلى كود':'Send me a code','قائمة الأكواد':'Country codes','قائمة التسجيل':'Registration types','قائمة اللغات':'Languages','رقم الهاتف':'Phone number','كلمة السر':'Password','إظهار':'Show','إخفاء':'Hide','نسيت الباسورد':'Forgot password?','إنشاء حساب جديد':'Create a new account','موافق على':'I agree to the','الشروط والأحكام':'Terms and Conditions','دخول كضيف':'Login as guest','الاسم':'Name','رقم الأمان':'Security number','تسجيل عميل':'Customer registration','مكان الصورة اختياري، دوس على الدايرة':'Photo is optional, tap the circle','مكان الصورة اختيارى، دوس على الدايرة':'Photo is optional, tap the circle'};
 try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('salek_tr_en_')===0)localStorage.removeItem(k);});}catch(e){}
