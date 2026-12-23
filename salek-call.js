@@ -355,4 +355,4 @@ setInterval(function () {
     soon();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 })();
-function salekGetTerms(){ return localStorage.getItem('salek_terms') || ''; }
+function salekGetTerms(){ return localStorage.getItem('salek_terms') || 'الشروط والأحكام\n\nباستخدامك تطبيق سالك فأنت توافق على شروط الاستخدام وسياسة الخصوصية الخاصة بالتطبيق.\nسيتم تحديث هذه الشروط من لوحة التحكم.'; }
