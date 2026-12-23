@@ -6,8 +6,6 @@
 <title>تسجيل عميل</title>
 <style>:root{--dark:#0b1b2b;--white:#fff;--card:#132a40;--green:#22c55e;--gray:#9fb3c8;--orange:#f59e0b}</style>
 <link rel="stylesheet" href="COLORS.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 body{margin:0;font-family:sans-serif;background:var(--dark);color:var(--white)}
 .A2_header{position:relative;background:var(--dark);padding:14px 16px;border-bottom:1px solid var(--card)}
@@ -107,11 +105,10 @@ html,body{ overflow:visible !important; overflow-x:clip !important; }
 </style>
 </head>
 <body>
-<!-- D19 شاشة A2 تسجيل عميل A1-B3-01-A2 -->
-<div id="D20" data-d="D20" data-num="A1-B3-01-A2-1" data-original="A2HEAD" data-fingerprint="A2:A1-B3-01-A2-1:D20"></div>
-<div id="D22" data-d="D22" data-num="A1-B3-01-A2-3" data-original="A2PHOTO" data-fingerprint="A2:A1-B3-01-A2-3:D22"></div>
-<div id="D23" data-d="D23" data-num="A1-B3-01-A2-4" data-original="A2NAME" data-fingerprint="A2:A1-B3-01-A2-4:D23"></div>
-<div id="D24" data-d="D24" data-num="A1-6" data-original="PHONE" data-fingerprint="A2:A1-6:D24" style="margin:18px 16px 0"></div>
+<div id="D20" data-d="D20" data-original="A2HEAD"</div>
+<div id="D22" data-d="D22" data-original="A2PHOTO"</div>
+<div id="D23" data-d="D23" data-original="A2NAME"</div>
+<div id="D24" data-d="D24" data-original="PHONE" style="margin:18px 16px 0"></div>
 <script>
 function A2_3_show(inp){
 if(!inp.files||!inp.files[0])return;
@@ -122,23 +119,16 @@ box.innerHTML='';
 box.appendChild(img);
 }
 </script>
-<div id="D25" data-d="D25" data-num="A1-7" data-original="PASS" data-fingerprint="A2:A1-7:D25" style="margin:0 16px"></div>
-<div id="D26" data-d="D26" data-num="A1-B3-01-A2-5" data-original="SECURITY" data-fingerprint="A2:A1-B3-01-A2-5:D26" style="margin:0 16px"></div>
-<div id="D27" data-d="D27" data-num="A1-B3-01-A2-6" data-original="A2ADDRESS" data-fingerprint="A2:A1-B3-01-A2-6:D27"></div>
-<div id="D28" data-d="D28" data-num="A1-B3-01-A2-7" data-original="A2MAP" data-fingerprint="A2:A1-B3-01-A2-7:D28"></div>
-<div id="D29-D30" data-d="D29,D30" data-num="A1-5,A1-4" data-original="TERMS_CHECK" data-fingerprint="A2:A1-5,A1-4:D29-D30" style="margin:0 16px"></div>
-<div id="D31" data-d="D31" data-num="A1-B3-01-A2-8" data-original="A2REGISTER" data-fingerprint="A2:A1-B3-01-A2-8:D31"></div>
-<div id="place-MSGBOX" data-original="MSGBOX"></div>
-<div id="place-A1-4" data-num="A1-4" data-original="TERMSHEET" data-fingerprint="A2:A1-4:place-A1-4"></div>
+<div id="D25" data-d="D25" data-original="PASS" style="margin:0 16px"></div>
 <div id="place-B1-B2-B3" data-num="A1-B1,B2,B3" data-original="SHEET"></div>
-<script src="salek-originals.js"></script>
-<script src="salek-tarkeem.js"></script>
+<script src="salek-originals.js"</script>
+<script src="salek-tarkeem.js"</script>
 <script src="salek-codes.js"></script>
 <script src="salek-lang.js"></script>
 <script src="salek-users.js"></script>
 <script src="salek-call.js"></script>
 <script>
-var A2_NADA=[['A2HEAD','D20'],['A2PHOTO','D22'],['A2NAME','D23'],['PHONE','D24'],['PASS','D25'],['SECURITY','D26'],['A2ADDRESS','D27'],['A2MAP','D28'],['TERMS_CHECK','D29-D30'],['A2REGISTER','D31'],['SHEET','place-B1-B2-B3'],['TERMSHEET','place-A1-4'],['MSGBOX','place-MSGBOX']];
+var A2_NADA=[['A2HEAD','D20'],['A2PHOTO','D22'],['A2NAME','D23'],['PHONE','D24'],['PASS','D25'],['SHEET','place-B1-B2-B3']];
 function a2Nada(){var done=true,red=false;for(var i=0;i<A2_NADA.length;i++){var p=document.getElementById(A2_NADA[i][1]);if(p&&!p.innerHTML.trim()){try{if(drawOriginal(A2_NADA[i][0],A2_NADA[i][1]))red=true;else done=false;}catch(e){done=false;}}}if(red&&typeof salekInitPhonePass==='function')salekInitPhonePass();return done;}
 function a2Hares(){
   a2Nada();
@@ -177,80 +167,7 @@ document.body.appendChild(d);
 var _b=document.querySelector('.A2_2');if(_b)_b.onclick=salekBackA2;
 </script>
 <script>
-setTimeout(function(){var d=document.getElementById('D20');if(d&&!d.innerHTML.trim()){var m=document.createElement('div');m.id='a2FallMsg';m.style.cssText='margin:20px 16px;padding:16px;border:2px solid #c00;border-radius:12px;color:#c00;background:#fff;font-size:17px;font-weight:700;text-align:center';m.textContent='A2 وقعت: ملف الأصول مش واصلها. اتأكد إن salek-originals.js?v=1797988433 في نفس مجلد A1 وA2';document.body.appendChild(m);}},1500);
-</script>
-<style>
-/* حجز أماكن A2 برقمها وبصمة مكانها */
-#D20{min-height:56px;box-sizing:border-box}#D22{min-height:140px;box-sizing:border-box}
-#D23{min-height:86px;box-sizing:border-box}#D24{min-height:105px;box-sizing:border-box}
-#D25{min-height:78px;box-sizing:border-box}#D26{min-height:78px;box-sizing:border-box}
-#D27{min-height:86px;box-sizing:border-box}#D28{min-height:238px;box-sizing:border-box}
-#D29-D30{min-height:44px;box-sizing:border-box}#D31{min-height:44px;box-sizing:border-box}
-#place-B1-B2-B3,#place-A1-4{width:0;height:0;margin:0;padding:0;box-sizing:border-box}
-</style>
-<script>
-
-
-function a2WriteAddress(acc){
- var a=document.getElementById('A2_6');if(!a)return;
- var txt=acc.lat.toFixed(6)+', '+acc.lng.toFixed(6);
- a.value=txt;
- clearTimeout(acc._geoT);
- acc._geoT=setTimeout(function(){
-  fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+acc.lat+'&lon='+acc.lng+'&zoom=18&accept-language=ar')
-  .then(function(r){return r.json();})
-  .then(function(j){if(j&&j.display_name){acc.address=j.display_name;a.value=j.display_name;}})
-  .catch(function(){});
- },600);
-}
-function a2InitMap(){
- var place=document.getElementById('D28');if(!place||typeof L==='undefined')return;
- var canvas=place.querySelector('.a2-map-canvas');if(!canvas||canvas._a2map)return;
- var fp=place.getAttribute('data-fingerprint');
- window.SALEK_MAP_ACCOUNTS=window.SALEK_MAP_ACCOUNTS||{};
- var acc=SALEK_MAP_ACCOUNTS[fp]=SALEK_MAP_ACCOUNTS[fp]||{fingerprint:fp,num:place.getAttribute('data-num'),d:'D28',lat:30.0444,lng:31.2357};
- var map=L.map(canvas).setView([acc.lat,acc.lng],13);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
- function setAcc(lat,lng){acc.lat=lat;acc.lng=lng;var c=place.querySelector('.a2-map-coords');if(c)c.textContent=lat.toFixed(6)+', '+lng.toFixed(6);}
- map.on('move moveend',function(){var c=map.getCenter();setAcc(c.lat,c.lng);a2WriteAddress(acc);});
- canvas._a2map=map;acc.map=map;setAcc(acc.lat,acc.lng);var cb=place.querySelector('.a2-map-coords');if(cb){cb.style.bottom='36px';}a2WriteAddress(acc);
- setTimeout(function(){map.invalidateSize();},300);var gb=place.querySelector('button');if(gb&&!gb._bound){gb._bound=1;gb.addEventListener('click',function(e){e.stopPropagation();a2Gps(gb);});if(typeof L!=='undefined')L.DomEvent.disableClickPropagation(gb);}
-}
-setInterval(a2InitMap,600);
-function a2Gps(btn){btn.textContent='بيجيب مكانك...';
- var place=btn.closest('[data-fingerprint]');if(!place)return;
- var fp=place.getAttribute('data-fingerprint');
- window.SALEK_MAP_ACCOUNTS=window.SALEK_MAP_ACCOUNTS||{};
- var acc=SALEK_MAP_ACCOUNTS[fp]=SALEK_MAP_ACCOUNTS[fp]||{fingerprint:fp,num:place.getAttribute('data-num'),d:place.getAttribute('data-d'),lat:null,lng:null};
- if(!navigator.geolocation){salekMsg('المتصفح مش بيدعم GPS');return;}
- navigator.geolocation.getCurrentPosition(function(pos){
-  acc.lat=pos.coords.latitude;acc.lng=pos.coords.longitude;
-  var txt=acc.lat.toFixed(6)+', '+acc.lng.toFixed(6);
-  var c=place.querySelector('.a2-map-coords');if(c)c.textContent=txt;
-  a2WriteAddress(acc);
-  btn.textContent='GPS ✓';if(acc.map)acc.map.setView([acc.lat,acc.lng],16);
- },function(err){
-  fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(j){
-   if(j&&j.latitude){acc.lat=j.latitude;acc.lng=j.longitude;var txt=acc.lat.toFixed(6)+', '+acc.lng.toFixed(6);var c=place.querySelector('.a2-map-coords');if(c)c.textContent=txt;a2WriteAddress(acc);btn.textContent='GPS ✓';if(acc.map)acc.map.setView([acc.lat,acc.lng],15);salekMsg('المعاينة حاجبة موقع الجهاز، جبتلك مكان تقريبى من النت وحرك الخريطة بايدك للمكان الصح');}
-   else{btn.textContent='GPS';salekMsg('المكان مش واصل، حرك الخريطة بايدك للمكان الصح');}
-  }).catch(function(){btn.textContent='GPS';salekMsg('المكان مش واصل، حرك الخريطة بايدك للمكان الصح');});
- },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
-}
-function a2Register(){
- var name=(document.getElementById('A2_4')||{}).value||'';
- var phone=((document.getElementById('phoneInput')||{}).value||'').replace(/\D/g,'');
- var pass=Array.from(document.querySelectorAll('.a1-pass-box')).map(function(b){return b.value;}).join('');
- var aman=Array.from(document.querySelectorAll('.a1-aman-box')).map(function(b){return b.value;}).join('');
- var addr=(document.getElementById('A2_6')||{}).value||'';
- if(!name.trim()){salekMsg('اكتب الاسم');return;}
- if(phone.length!==getAllowedPhoneLength(phone)){salekMsg('رقم الهاتف ناقص');return;}
- if(pass.length!==6){salekMsg('كلمة السر لازم 6 أرقام');return;}
- if(aman.length!==4){salekMsg('رقم الأمان لازم 4 أرقام');return;}
- if(!((document.getElementById('A1_5_Check')||{}).checked)){salekMsg('وافق على الشروط والأحكام أولا');return;}
- salekSaveUser({name:name,phone:phone,pass:pass,security:aman,address:addr,b3:'A1-B3-01'});
- localStorage.setItem('salek_current_user',JSON.stringify({phone:phone,b3:'A1-B3-01'}));
- location.href='A1-B3-01-A2-A3.html';
-}
+setTimeout(function(){var d=document.getElementById('D20');if(d&&!d.innerHTML.trim()){var m=document.createElement('div');m.id='a2FallMsg';m.style.cssText='margin:20px 16px;padding:16px;border:2px solid #c00;border-radius:12px;color:#c00;background:#fff;font-size:17px;font-weight:700;text-align:center';m.textContent='A2 وقعت: ملف الأصول مش واصلها. اتأكد إن salek-originals.js في نفس مجلد A1 وA2';document.body.appendChild(m);}},1500);
 </script>
 </body>
 </html>
