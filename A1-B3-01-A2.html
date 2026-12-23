@@ -131,15 +131,15 @@ box.appendChild(img);
 <div id="place-MSGBOX" data-original="MSGBOX"></div>
 <div id="place-A1-4" data-num="A1-4" data-original="TERMSHEET" data-fingerprint="A2:A1-4:place-A1-4"></div>
 <div id="place-B1-B2-B3" data-num="A1-B1,B2,B3" data-original="SHEET"></div>
-<script src="salek-originals.js"></script>
-<script src="salek-tarkeem.js"></script>
-<script src="salek-codes.js"></script>
-<script src="salek-lang.js"></script>
-<script src="salek-users.js"></script>
-<script src="salek-call.js"></script>
+<script src="salek-originals.js?v=20261223-2"></script>
+<script src="salek-tarkeem.js?v=20261223-2"></script>
+<script src="salek-codes.js?v=20261223-2"></script>
+<script src="salek-lang.js?v=20261223-2"></script>
+<script src="salek-users.js?v=20261223-2"></script>
+<script src="salek-call.js?v=20261223-2"></script>
 <script>
 var A2_NADA=[['A2HEAD','D20'],['A2PHOTO','D22'],['A2NAME','D23'],['PHONE','D24'],['PASS','D25'],['SECURITY','D26'],['A2ADDRESS','D27'],['A2MAP','D28'],['TERMS_CHECK','D29-D30'],['A2REGISTER','D31'],['SHEET','place-B1-B2-B3'],['TERMSHEET','place-A1-4'],['MSGBOX','place-MSGBOX']];
-function a2Nada(){var done=true,red=false;for(var i=0;i<A2_NADA.length;i++){var p=document.getElementById(A2_NADA[i][1]);if(p&&!p.innerHTML.trim()){try{if(drawOriginal(A2_NADA[i][0],A2_NADA[i][1]))red=true;else done=false;}catch(e){done=false;}}}if(red&&typeof salekInitPhonePass==='function')salekInitPhonePass();return done;}
+function a2Nada(){var done=true,red=false;for(var i=0;i<A2_NADA.length;i++){var p=document.getElementById(A2_NADA[i][1]);if(p&&!p.innerHTML.trim()){try{if(drawOriginal(A2_NADA[i][0],A2_NADA[i][1]))red=true;else{done=false;if(!p.dataset.warned){p.dataset.warned='1';p.innerHTML='<div style="margin:8px 0;padding:12px;border:2px solid #c00;border-radius:12px;color:#c00;background:#fff;font-size:15px;font-weight:700;text-align:center">الأصل '+A2_NADA[i][0]+' مش واصل، حدّث ملف salek-originals.js وحطه مكان القديم</div>';}}}catch(e){done=false;}}}if(red&&typeof salekInitPhonePass==='function')salekInitPhonePass();return done;}
 function a2Hares(){
   a2Nada();
   var inp=document.getElementById('phoneInput');
