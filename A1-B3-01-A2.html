@@ -131,12 +131,12 @@ box.appendChild(img);
 <div id="place-MSGBOX" data-original="MSGBOX"></div>
 <div id="place-A1-4" data-num="A1-4" data-original="TERMSHEET" data-fingerprint="A2:A1-4:place-A1-4"></div>
 <div id="place-B1-B2-B3" data-num="A1-B1,B2,B3" data-original="SHEET"></div>
-<script src="salek-originals.js?v=20261223-13"></script>
-<script src="salek-tarkeem.js?v=20261223-13"></script>
-<script src="salek-codes.js?v=20261223-13"></script>
-<script src="salek-lang.js?v=20261223-13"></script>
-<script src="salek-users.js?v=20261223-13"></script>
-<script src="salek-call.js?v=20261223-13"></script>
+<script src="salek-originals.js?v=20261223-15"></script>
+<script src="salek-tarkeem.js?v=20261223-15"></script>
+<script src="salek-codes.js?v=20261223-15"></script>
+<script src="salek-lang.js?v=20261223-15"></script>
+<script src="salek-users.js?v=20261223-15"></script>
+<script src="salek-call.js?v=20261223-15"></script>
 <script>
 // احتياطى: لو ملف الأصول عندك قديم، الأصول الناقصة تتعرف هنا بنفس رسمتها
 window.SALEK_DRAWINGS=window.SALEK_DRAWINGS||{};
@@ -282,7 +282,7 @@ function a2Register(){
  location.href='A1-B3-01-A2-A3.html';
 }
 </script>
-<div id="salekVer" style="position:fixed;top:2px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;color:#ff3b30;background:#fff;padding:1px 8px;border-radius:8px;z-index:99999">A2 v13</div><script>
+<div id="salekVer" style="position:fixed;top:2px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;color:#ff3b30;background:#fff;padding:1px 8px;border-radius:8px;z-index:99999">A2 v15</div><script>
 // إصلاحات جوه الشاشة: ترجمة ثابتة + دولة ولغة محفوظة
 window.SALEK_EN_FIXED={'دخول':'Login','إغلاق':'Close','إلغاء':'Cancel','أرسلى كود':'Send me a code','قائمة الأكواد':'Country codes','قائمة التسجيل':'Registration types','قائمة اللغات':'Languages','رقم الهاتف':'Phone number','كلمة السر':'Password','إظهار':'Show','إخفاء':'Hide','نسيت الباسورد':'Forgot password?','إنشاء حساب جديد':'Create a new account','موافق على':'I agree to the','الشروط والأحكام':'Terms and Conditions','دخول كضيف':'Login as guest','الاسم':'Name','رقم الأمان':'Security number','تسجيل عميل':'Customer registration','مكان الصورة اختياري، دوس على الدايرة':'Photo is optional, tap the circle','مكان الصورة اختيارى، دوس على الدايرة':'Photo is optional, tap the circle'};
 try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('salek_tr_en_')===0)localStorage.removeItem(k);});}catch(e){}
@@ -293,5 +293,16 @@ setTimeout(function(){
  if(typeof salekInitPhonePass==='function')salekInitPhonePass();
  if(typeof tarjemKoll==='function')tarjemKoll();
 },900);
+</script><script>
+// إظهار/إخفاء الباسورد: الزرار يتبدل مع الخانات فى كل لغة
+window.toggleShowPass=function(btn){
+ var boxes=document.querySelectorAll('.a1-pass-box');if(!boxes.length)return;
+ var show=boxes[0].type==='password';
+ boxes.forEach(function(b){b.type=show?'text':'password';});
+ var ar=show?'إخفاء':'إظهار';btn.removeAttribute('data-i18n');btn.setAttribute('data-ar',ar);btn.textContent=ar;
+ var lang='ar';try{lang=localStorage.getItem('salek_lang')||'ar';}catch(e){}
+ var L={en:['Show','Hide'],de:['Zeigen','Verbergen'],es:['Mostrar','Ocultar'],fr:['Afficher','Masquer'],it:['Mostra','Nascondi'],pt:['Mostrar','Ocultar'],tr:['Göster','Gizle'],ru:['Показать','Скрыть'],hi:['दिखाएँ','छिपाएँ'],ur:['دکھائیں','چھپائیں'],bn:['দেখান','লুকান'],id:['Tampilkan','Sembunyikan'],nl:['Tonen','Verbergen'],sv:['Visa','Dölj'],sw:['Onyesha','Ficha'],ha:['Nuna','Ɓoye'],am:['አሳይ','ደብቅ'],so:['Muuji','Qari'],th:['แสดง','ซ่อน'],vi:['Hiện','Ẩn'],ko:['표시','숨기기'],ja:['表示','非表示'],zh:['显示','隐藏']};if(L[lang])btn.textContent=L[lang][show?1:0];else if(lang!=='ar'&&typeof tarjemAutoCore==='function')tarjemAutoCore(ar,lang,function(t){btn.textContent=t;});
+ btn.blur();
+};
 </script></body>
 </html>
