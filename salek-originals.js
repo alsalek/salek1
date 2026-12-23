@@ -88,15 +88,15 @@ setOriginal("PICK_PLACE", { w: 300, h: 50 });
 setOriginal("DROP_PLACE", { w: 300, h: 50 });
 // رسومات الاصول - منقوله طبق الاصل من النسخ
 window.SALEK_DRAWINGS=window.SALEK_DRAWINGS||{};
-SALEK_DRAWINGS.TERMSHEET="<div id=\"termsSheet\"><div id=\"termsText\" style=\"padding-bottom:90px\"></div><div style=\"position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;z-index:10000 !important;background:#fff !important;border-top:1px solid #ddd !important;padding:14px 16px !important;box-sizing:border-box !important;display:flex !important;align-items:center !important;justify-content:space-between !important\"><div style=\"display:flex;gap:8px;align-items:center;white-space:nowrap\"><input type=\"checkbox\" id=\"A1_4_Check\" onchange=\"document.getElementById('A1_5_Check').checked=this.checked;A1_5_toggleAgree();if(this.checked)document.getElementById('termsSheet').classList.remove('open')\" style=\"width:20px;height:20px\"><span data-i18n=\"agree\">موافق على</span><span data-i18n=\"terms\">الشروط والأحكام</span></div><button data-num=\"A1-4-C1\" data-i18n=\"close\" onclick=\"document.getElementById('termsSheet').classList.remove('open')\" style=\"background:red !important;color:#fff !important;border:0 !important;padding:10px 18px !important;border-radius:10px !important;font-size:15px !important;font-weight:700 !important;cursor:pointer !important\">إغلاق</button></div></div>";
-SALEK_DRAWINGS.GUEST="<button id=\"A1-12\" onclick=\"guestLogin()\" style=\"display:block;background:none;border:0;color:#ff3b30;text-decoration:underline;font-size:20px;cursor:pointer;padding:0;margin:12px 0 30px 0;width:100%;text-align:center\">دخول كضيف</button><div id=\"guestBox\" style=\"display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999\"><div style=\"position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:85%;max-width:320px;background:#0f2233;border:2px solid #22c55e;border-radius:16px;padding:20px;box-sizing:border-box;text-align:center;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)\"><div id=\"guestTitle\" style=\"font-size:22px;font-weight:800;margin-bottom:12px\"></div><div id=\"guestMsg\" style=\"font-size:16px;line-height:1.8;margin-bottom:16px\"></div><button class=\"greenBtn\" onclick=\"enterGuestGo()\" style=\"width:100%;padding:12px;font-size:18px;font-weight:800;border-radius:10px;background:#22c55e;color:#000;border:0;cursor:pointer\">دخول</button></div></div>";
+SALEK_DRAWINGS.TERMSHEET="<div id=\"termsSheet\"><div id=\"termsText\" style=\"padding-bottom:90px\"></div><div style=\"position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;z-index:10000 !important;background:#fff !important;border-top:1px solid #ddd !important;padding:14px 16px !important;box-sizing:border-box !important;display:flex !important;align-items:center !important;justify-content:space-between !important\"><div style=\"display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;min-width:0;white-space:normal;overflow-wrap:break-word\"><input type=\"checkbox\" id=\"A1_4_Check\" onchange=\"salekAgreeToggle(this);if(this.checked)this.closest('[id^=termsSheet]').classList.remove('open')\" style=\"width:20px;height:20px\"><span data-i18n=\"agree\">موافق على</span><span data-i18n=\"terms\">الشروط والأحكام</span></div><button data-num=\"A1-4-C1\" data-i18n=\"close\" onclick=\"document.getElementById('termsSheet').classList.remove('open')\" style=\"background:red !important;color:#fff !important;border:0 !important;padding:10px 18px !important;border-radius:10px !important;font-size:15px !important;font-weight:700 !important;cursor:pointer !important;flex-shrink:0 !important\">إغلاق</button></div></div>";
+SALEK_DRAWINGS.GUEST="<button id=\"A1-12\" onclick=\"guestLogin()\" style=\"display:block;background:none;border:0;color:#ff3b30;text-decoration:none !important;border-bottom:0 !important;box-shadow:none !important;font-size:20px;cursor:pointer;padding:0;margin:12px 0 30px 0;width:100%;text-align:center\">دخول كضيف</button><div id=\"guestBox\" style=\"display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:9999\"><div style=\"position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:85%;max-width:320px;background:#0f2233;border:2px solid #22c55e;border-radius:16px;padding:20px;box-sizing:border-box;text-align:center;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)\"><div id=\"guestTitle\" style=\"font-size:22px;font-weight:800;margin-bottom:12px\"></div><div id=\"guestMsg\" style=\"font-size:16px;line-height:1.8;margin-bottom:16px\"></div><button class=\"greenBtn\" onclick=\"enterGuestGo()\" style=\"width:100%;padding:12px;font-size:18px;font-weight:800;border-radius:10px;background:#22c55e;color:#000;border:0;cursor:pointer\">دخول</button></div></div>";
 SALEK_DRAWINGS.ENTER="<button id=\"A1-11\" onclick=\"loginBtnClick()\" data-i18n=\"enter\" style=\"display:block;width:200px;padding:6px 0;font-size:16px;border-radius:10px;margin:12px auto;background:#22c55e;color:#000;border:none;cursor:pointer\">دخول</button>";
-SALEK_DRAWINGS.TERMSCHK="<div id=\"A1-5\" style=\"display:flex;gap:8px;align-items:center;width:100%;margin-top:20px;color:#fff;padding-right:2mm;box-sizing:border-box\">\n<input type=\"checkbox\" id=\"A1_5_Check\" onclick=\"document.getElementById('A1_4_Check').checked=this.checked;A1_5_toggleAgree()\" style=\"width:20px;height:20px\">\n<span data-i18n=\"agree\">موافق على</span>\n<button data-i18n=\"terms\" type=\"button\" onclick=\"openTermsModal()\" style=\"user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:none;border:0;color:#22c55e !important;text-decoration:none;font-size:15px;font-weight:700;cursor:pointer;padding:0\">الشروط والأحكام</button>\n</div>";
+SALEK_DRAWINGS.TERMSCHK="<div id=\"A1-5\" style=\"display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%;margin-top:20px;color:#fff;padding-right:2mm;box-sizing:border-box\">\n<input type=\"checkbox\" id=\"A1_5_Check\" onclick=\"salekAgreeToggle(this)\" style=\"width:20px;height:20px\">\n<span data-i18n=\"agree\">موافق على</span>\n<button data-i18n=\"terms\" type=\"button\" onclick=\"openTermsModal(this)\" style=\"user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:none;border:0;color:#22c55e !important;text-decoration:none;font-size:15px;font-weight:700;cursor:pointer;padding:0\">الشروط والأحكام</button>\n</div>";
 SALEK_DRAWINGS.NEWACC="<button id=\"A1-10\" onclick=\"openList('B3')\" data-i18n=\"newAccount\" style=\"background:none;border:0;color:#22c55e;text-decoration:underline;font-size:15px;font-weight:700;cursor:pointer;padding:0;padding-right:3mm;margin-top:12px;width:100%;text-align:right;display:block;box-sizing:border-box\">إنشاء حساب جديد</button>";
 SALEK_DRAWINGS.FORGOT="<button id=\"A1-9\" onclick=\"forgotPass()\" data-i18n=\"forgot\" style=\"background:none;border:0;color:#22c55e;text-decoration:underline;font-size:15px;font-weight:700;:pointer;padding:0;transform:translateX(3mm)\">نسيت الباسورد</button>";
-SALEK_DRAWINGS.PASS="<div style=\"display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;\">\n<button id=\"showPass\" type=\"button\" onmousedown=\"event.preventDefault()\" onclick=\"toggleShowPass(this)\" data-i18n=\"show\" style=\"margin-right:2mm\">إظهار</button>\n<label data-i18n=\"password\" style=\"color:#22c55e;text-align:left;margin-left:2mm\">كلمة السر</label>\n</div>\n<div  id=\"A1-7\" style=\"display:flex;gap:8px;align-items:center;justify-content:center\">\n  <div dir=\"ltr\" style=\"display:flex;gap:8px\">\n    <input class=\"a1-pass-box\" style=\"text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"passNext(this)\" onkeydown=\"passBack(this,event)\">\n    <input class=\"a1-pass-box\" style=\"text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"passNext(this)\" onkeydown=\"passBack(this,event)\">\n    <input class=\"a1-pass-box\" style=\"text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"passNext(this)\" onkeydown=\"passBack(this,event)\">\n    <input class=\"a1-pass-box\" style=\"text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"passNext(this)\" onkeydown=\"passBack(this,event)\">\n    <input class=\"a1-pass-box\" style=\"text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"passNext(this)\" onkeydown=\"passBack(this,event)\">\n    <input class=\"a1-pass-box\" style=\"text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"passNext(this)\" onkeydown=\"passBack(this,event)\">\n\n  </div>\n\n</div>";
-SALEK_DRAWINGS.SECURITY_NUM="<div style=\"display:flex;justify-content:flex-end;align-items:center;margin:10px 0 6px\">\n<label data-i18n=\"auto\" style=\"color:#22c55e;text-align:left;margin-left:2mm\">رقم الأمان</label>\n</div>\n<div id=\"A1-B3-01-A2-5\" data-num=\"A1-B3-01-A2-5\" style=\"display:flex;gap:8px;align-items:center;justify-content:center\">\n<div dir=\"ltr\" style=\"display:flex;gap:8px;width:100%\">\n<input class=\"a1-aman-box\" style=\"flex:1 1 0;min-width:0;height:52px;border:1px solid #ccc;border-radius:10px;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"amanNext(this)\" onkeydown=\"amanBack(this,event)\">\n<input class=\"a1-aman-box\" style=\"flex:1 1 0;min-width:0;height:52px;border:1px solid #ccc;border-radius:10px;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"amanNext(this)\" onkeydown=\"amanBack(this,event)\">\n<input class=\"a1-aman-box\" style=\"flex:1 1 0;min-width:0;height:52px;border:1px solid #ccc;border-radius:10px;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"amanNext(this)\" onkeydown=\"amanBack(this,event)\">\n<input class=\"a1-aman-box\" style=\"flex:1 1 0;min-width:0;height:52px;border:1px solid #ccc;border-radius:10px;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"amanNext(this)\" onkeydown=\"amanBack(this,event)\">\n</div>\n</div>";
-SALEK_DRAWINGS.PHONE="<div id=\"A1-6\" style=\"width:100%;margin:0;box-sizing:border-box\">\n<div style=\"display:flex;align-items:center;width:100%;margin-bottom:1mm;direction:rtl;gap:8px\">\n<div id=\"A1-2\" style=\"width:100px;flex:0 0 100px;box-sizing:border-box;text-align:center;font-size:14px;font-weight:600;height:20px;line-height:20px;white-space:nowrap\">مصر</div>\n<label data-i18n=\"phone\" style=\"flex:1;text-align:left;margin-left:2mm;color:#22c55e;font-weight:700\">رقم الهاتف</label>\n</div> \n  <div class=\"phone-row\" style=\"display:flex;gap:8px;width:100%;margin:0;box-sizing:border-box;align-items:center;direction:rtl;justify-content:flex-start\">\n    <button id=\"A1-B2\" onclick=\"_pickTarget='main';openList('B2')\" style=\"background:#22c55e;border:0;padding:10px 12px;border-radius:10px;font-weight:800;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;flex:0 0 auto;min-width:90px;max-width:100px;box-sizing:border-box;margin-right:0;width:100px;height:54px\">\n      <span id=\"codeFlag\"></span>\n      <span id=\"codeTxt\"></span>\n      <span id=\"codeName\" style=\"display:none\"></span>\n      <span></span>\n    </button>\n<input id=\"phoneInput\" type=\"tel\" inputmode=\"numeric\" dir=\"ltr\" style=\"flex:1 1 auto;min-width:0;width:100%;box-sizing:border-box;height:54px;font-size:24px;border-radius:12px\">   \n\n</div><!-- A1-7 - Password - 6 خانات -->\n<div id=\"phoneCounter\" class=\"a1-counter\" dir=\"ltr\" style=\"flex:0 0 100%;text-align:left;margin:2mm 0 0 2mm\">0 / 10</div>";
+SALEK_DRAWINGS.PASS="<div style=\"display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;\">\n<button id=\"showPass\" type=\"button\" onmousedown=\"event.preventDefault()\" onclick=\"toggleShowPass(this)\" data-i18n=\"show\" style=\"margin-right:2mm\">إظهار</button>\n<label data-i18n=\"password\" style=\"color:#22c55e;text-align:left;margin-left:2mm\">كلمة السر</label>\n</div>\n<div  id=\"A1-7\" style=\"display:flex;gap:8px;align-items:center;justify-content:center\">\n  <div dir=\"ltr\" style=\"display:flex;gap:8px\">\n    <input class=\"a1-pass-box\" style=\"height:52px;box-sizing:border-box;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"passNext(this)\" onkeydown=\"passBack(this,event)\">\n    <input class=\"a1-pass-box\" style=\"height:52px;box-sizing:border-box;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"passNext(this)\" onkeydown=\"passBack(this,event)\">\n    <input class=\"a1-pass-box\" style=\"height:52px;box-sizing:border-box;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"passNext(this)\" onkeydown=\"passBack(this,event)\">\n    <input class=\"a1-pass-box\" style=\"height:52px;box-sizing:border-box;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"passNext(this)\" onkeydown=\"passBack(this,event)\">\n    <input class=\"a1-pass-box\" style=\"height:52px;box-sizing:border-box;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"passNext(this)\" onkeydown=\"passBack(this,event)\">\n    <input class=\"a1-pass-box\" style=\"height:52px;box-sizing:border-box;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"passNext(this)\" onkeydown=\"passBack(this,event)\">\n\n  </div>\n\n</div>";
+SALEK_DRAWINGS.SECURITY_NUM="<div style=\"display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px\">\n<button type=\"button\" data-num=\"A1-B3-01-A2-5-C1\" data-original=\"SECURITY_SHOW\" onclick=\"toggleShowAman(this)\" style=\"background:none;border:0;color:#22c55e;font-size:15px;font-weight:700;cursor:pointer;padding:0;margin-right:2mm\">إظهار</button>\n<label data-i18n=\"auto\" style=\"color:#22c55e;text-align:left;margin-left:2mm\">رقم الأمان</label>\n</div>\n<div id=\"A1-B3-01-A2-5\" data-num=\"A1-B3-01-A2-5\" style=\"display:flex;gap:8px;align-items:center;justify-content:center\">\n<div dir=\"ltr\" style=\"display:flex;gap:8px;width:100%\">\n<input class=\"a1-aman-box\" style=\"flex:1 1 0;min-width:0;height:52px;border:1px solid #ccc;border-radius:10px;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"amanNext(this)\" onkeydown=\"amanBack(this,event)\">\n<input class=\"a1-aman-box\" style=\"flex:1 1 0;min-width:0;height:52px;border:1px solid #ccc;border-radius:10px;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"amanNext(this)\" onkeydown=\"amanBack(this,event)\">\n<input class=\"a1-aman-box\" style=\"flex:1 1 0;min-width:0;height:52px;border:1px solid #ccc;border-radius:10px;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"amanNext(this)\" onkeydown=\"amanBack(this,event)\">\n<input class=\"a1-aman-box\" style=\"flex:1 1 0;min-width:0;height:52px;border:1px solid #ccc;border-radius:10px;text-align:center;font-size:20px;background:#fff;color:#000;padding:0;box-sizing:border-box\" type=\"password\" inputmode=\"numeric\" maxlength=\"1\" oninput=\"amanNext(this)\" onkeydown=\"amanBack(this,event)\">\n</div>\n</div>";
+SALEK_DRAWINGS.PHONE="<div id=\"A1-6\" style=\"width:100%;margin:0;box-sizing:border-box\">\n<div style=\"display:flex;align-items:center;width:100%;margin-bottom:1mm;direction:rtl;gap:8px\">\n<div id=\"A1-2\" style=\"width:100px;flex:0 0 100px;box-sizing:border-box;text-align:center;font-size:14px;font-weight:600;height:20px;line-height:20px;white-space:nowrap\">مصر</div>\n<label data-i18n=\"phone\" style=\"flex:1;text-align:left;margin-left:2mm;color:#22c55e;font-weight:700\">رقم الهاتف</label>\n</div> \n  <div class=\"phone-row\" style=\"display:flex;gap:8px;width:100%;margin:0;box-sizing:border-box;align-items:center;direction:rtl;justify-content:flex-start\">\n    <button id=\"A1-B2\" onclick=\"_pickTarget='main';window._pickPlace=this.closest('[data-fingerprint]');openList('B2')\" style=\"background:#22c55e;border:0;padding:10px 12px;border-radius:10px;font-weight:800;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;flex:0 0 auto;min-width:90px;max-width:100px;box-sizing:border-box;margin-right:0;width:100px;height:54px\">\n      <span id=\"codeFlag\"></span>\n      <span id=\"codeTxt\"></span>\n      <span id=\"codeName\" style=\"display:none\"></span>\n      <span></span>\n    </button>\n<input id=\"phoneInput\" type=\"tel\" inputmode=\"numeric\" dir=\"ltr\" style=\"flex:1 1 auto;min-width:0;width:100%;box-sizing:border-box;height:54px;font-size:24px;border-radius:12px;border:0;appearance:none;-webkit-appearance:none;background:#fff;outline:none\">   \n\n</div><!-- A1-7 - Password - 6 خانات -->\n<div id=\"phoneCounter\" class=\"a1-counter\" dir=\"ltr\" style=\"flex:0 0 100%;text-align:left;margin:2mm 0 0 2mm\">0 / 10</div>";
 SALEK_DRAWINGS.SHEET="</div><div id=\"sheet\" style=\"position:fixed !important;top:10px !important;left:16.66% !important;width:66.66% !important;background:#fff;color:#000;z-index:9999 !important;border-radius:18px;overflow:hidden;box-shadow:0 14px 32px rgba(0,0,0,.35);box-sizing:border-box\">\n<button\ndata-num=\"A1-B1,B2,B3-C1\" data-i18n=\"close\" onclick=\"closeList()\" style=\"background:#22c55e;color:#0;border:10;padding:12px 10px;border-radius:5px;width:100%;display:block\">إغلاق</button>\n  <div id=\"sheetTitle\"></div>\n  <input id=\"sheetSearch\" oninput=\"renderList()\" style=\"width:100%;box-sizing:border-box;padding:12px\">\n <div id=\"sheetList\" style=\"max-height:340px !important; overflow-y:auto !important; overscroll-behavior:contain !important; touch-action:pan-y !important;\"></div>\n \n</div>";
 SALEK_DRAWINGS.TOP="<div id=\"A1-1\" style=\"display:flex;align-items:center;gap:6px;box-sizing:border-box\"><span id=\"topFlag\"></span> <span id=\"topName\" style=\"font-size:17px;font-weight:700;color:#fff;white-space:nowrap;flex:none\"></span></div>";
 SALEK_DRAWINGS.LANG="<button id=\"langBtn\" onclick=\"openList('B1')\" style=\"background:#22c55e;border:0;padding:6px 18px;border-radius:50px;font-weight:800;color:#fff;z-index:99\">عربى</button>";
@@ -115,7 +115,45 @@ d.innerHTML='<div style="background:#fff;border-radius:16px;padding:24px 20px;wi
 document.body.appendChild(d);
 }
 function salekEl(placeId, id){ var p=document.getElementById(placeId); if(!p) return document.getElementById(id); var el=p.querySelector('#'+CSS.escape(id)) || p.querySelector('[data-orig-id="'+id+'"]'); return el || document.getElementById(id); }
-function drawOriginal(name,placeId){var p=document.getElementById(placeId);if(!p||typeof SALEK_DRAWINGS==='undefined'||!SALEK_DRAWINGS[name])return false;p.innerHTML=SALEK_DRAWINGS[name];var safe=String(placeId).replace(/[^A-Za-z0-9_-]/g,'_');var nodes=p.querySelectorAll('[id]');nodes.forEach(function(el){var orig=el.getAttribute('id');el.setAttribute('data-orig-id',orig);var exists=document.querySelectorAll('[data-orig-id="'+orig+'"]');if(exists.length>1){el.setAttribute('id',orig+'--'+safe);} });if(p.firstElementChild){p.firstElementChild.setAttribute('data-place',placeId);if(/^D\d+$/.test(placeId))p.firstElementChild.setAttribute('data-d',placeId);}return true;}
+function drawOriginal(name,placeId){var p=document.getElementById(placeId);if(!p||typeof SALEK_DRAWINGS==='undefined'||!SALEK_DRAWINGS[name])return false;p.innerHTML=SALEK_DRAWINGS[name];var safe=String(placeId).replace(/[^A-Za-z0-9_-]/g,'_');var nodes=p.querySelectorAll('[id]');nodes.forEach(function(el){var orig=el.getAttribute('id');el.setAttribute('data-orig-id',orig);var exists=document.querySelectorAll('[data-orig-id="'+orig+'"]');if(exists.length>1){el.setAttribute('id',orig+'--'+safe);} });if(p.firstElementChild){p.firstElementChild.setAttribute('data-place',placeId);p.firstElementChild.setAttribute('data-num',p.getAttribute('data-num')||'');p.firstElementChild.setAttribute('data-fingerprint',p.getAttribute('data-fingerprint')||('A1:'+(p.getAttribute('data-num')||'')+':'+placeId));p.firstElementChild.setAttribute('data-original',name);if(/^D\d+$/.test(placeId))p.firstElementChild.setAttribute('data-d',placeId);}if(typeof salekBindCopy==='function')salekBindCopy(p);return true;}
+
+
+
+function salekAgreeToggle(chk){
+ var place=chk.closest('[data-fingerprint]');
+ var acc=place?salekCopyAccount(place.parentNode&&place.parentNode.getAttribute&&place.parentNode.getAttribute('data-fingerprint')?place.parentNode:place):null;
+ if(acc)acc.agree=chk.checked;
+ document.querySelectorAll('#A1_5_Check,#A1_4_Check').forEach(function(c){
+  var cp=c.closest('[data-fingerprint]');
+  if(cp&&place&&cp.getAttribute('data-fingerprint').split(':')[0]===place.getAttribute('data-fingerprint').split(':')[0])c.checked=chk.checked;
+ });
+ if(chk.checked&&String(chk.id).indexOf('A1_4_Check')===0){var _sh=chk.closest('[id^=termsSheet]');if(_sh)_sh.classList.remove('open');} // تعلم من جوه تقفل لوحدها
+ if(typeof A1_5_toggleAgree==='function')A1_5_toggleAgree();
+}
+
+// حساب خاص لكل نسخة مستدعاة: بياناتها لمكانها بس
+window.SALEK_COPY_ACCOUNTS=window.SALEK_COPY_ACCOUNTS||{};
+function salekCopyAccount(place){
+ if(!place)return null;
+ var fp=place.getAttribute('data-fingerprint')||('A1:'+(place.getAttribute('data-num')||'')+':'+place.id);
+ if(!SALEK_COPY_ACCOUNTS[fp])SALEK_COPY_ACCOUNTS[fp]={fingerprint:fp,place:place.id,num:place.getAttribute('data-num')||'',d:place.getAttribute('data-d')||'',original:place.getAttribute('data-original')||'',data:{}};
+ return SALEK_COPY_ACCOUNTS[fp];
+}
+function salekBindCopy(place){
+ var acc=salekCopyAccount(place);if(!acc||place._copyBound)return;place._copyBound=1;
+ place.querySelectorAll('*').forEach(function(el){el.setAttribute('data-copy',acc.fingerprint);});
+ function save(){
+  acc.data={};
+  place.querySelectorAll('input,textarea,select').forEach(function(el,i){
+   var k=el.getAttribute('data-orig-id')||el.id||(el.className+'#'+i);
+   acc.data[k]=el.type==='checkbox'?el.checked:el.value;
+  });
+  acc.text={};
+  place.querySelectorAll('[id]').forEach(function(el){if(el.children.length===0&&el.textContent.trim())acc.text[el.getAttribute('data-orig-id')||el.id]=el.textContent.trim();});
+ }
+ place.addEventListener('input',save);place.addEventListener('change',save);place.addEventListener('click',function(){setTimeout(save,50);});
+ save();
+}
 
 // تشغيل أصل الهاتف والباسورد وقائمة الاختيار - ثابت مع رسمتهم في الأصل
 window.SALEK_ACCOUNT=window.SALEK_ACCOUNT||{lang:{code:(localStorage.getItem('salek_lang')||'ar')},country:null,list:null};
@@ -162,25 +200,36 @@ function updateCounter(){
 function passNext(el){
   el.value = el.value.replace(/[^0-9]/g,'').slice(0,1);
   if(el.value){
-    var boxes = document.querySelectorAll('.a1-pass-box');
+    var boxes = (el.closest('[data-fingerprint]')||document).querySelectorAll('.a1-pass-box');
     for(var i=0;i<boxes.length;i++){ if(boxes[i]===el && i < boxes.length-1){ boxes[i+1].focus(); break; } }
     
   }
 }
 function passBack(el,e){
   if(e.key==='Backspace' && !el.value){
-    var boxes = document.querySelectorAll('.a1-pass-box');
+    var boxes = (el.closest('[data-fingerprint]')||document).querySelectorAll('.a1-pass-box');
     for(var i=0;i<boxes.length;i++){ if(boxes[i]===el && i > 0){ boxes[i-1].focus(); break; } }
   }
 }
 function amanNext(el){el.value=el.value.replace(/[^0-9]/g,'').slice(0,1);if(el.value){var boxes=el.closest('#A1-B3-01-A2-5').querySelectorAll('.a1-aman-box');for(var i=0;i<boxes.length;i++)if(boxes[i]===el&&i<boxes.length-1){boxes[i+1].focus();break;}}}
 function amanBack(el,e){if(e.key==='Backspace'&&!el.value){var boxes=el.closest('#A1-B3-01-A2-5').querySelectorAll('.a1-aman-box');for(var i=0;i<boxes.length;i++)if(boxes[i]===el&&i>0){boxes[i-1].focus();break;}}}
+function toggleShowAman(btn){
+  var _pl=btn.closest('[data-fingerprint]');var boxes=[];while(_pl&&!boxes.length){boxes=_pl.querySelectorAll('.a1-aman-box');_pl=_pl.parentElement;}if(!boxes.length)boxes=document.querySelectorAll('.a1-aman-box');
+  if(!boxes.length)return;
+  var isPass=boxes[0].type==='password';
+  boxes.forEach(function(b){b.type=isPass?'text':'password';});
+  var _en=(typeof getLangCode==='function'&&getLangCode()!=='ar');
+  btn.textContent=isPass?(_en?'Hide':'إخفاء'):(_en?'Show':'إظهار');
+  btn.blur();
+}
 function toggleShowPass(btn){
-  var boxes = document.querySelectorAll('.a1-pass-box');
+  var _pl=btn.closest('[data-fingerprint]');var boxes=[];while(_pl&&!boxes.length){boxes=_pl.querySelectorAll('.a1-pass-box');_pl=_pl.parentElement;}if(!boxes.length)boxes=document.querySelectorAll('.a1-pass-box');
   var isPass = boxes[0].type === 'password';
   boxes.forEach(function(b){ b.type = isPass ? 'text' : 'password'; });
   btn.dataset.i18n = isPass ? 'hide' : 'show';
-btn.textContent = (typeof tr === 'function') ? tr(btn.dataset.i18n, isPass ? 'إخفاء' : 'إظهار') : (isPass ? 'إخفاء' : 'إظهار');
+  btn.setAttribute('data-ar', isPass ? 'إخفاء' : 'إظهار');
+  var _en=(typeof getLangCode==='function'&&getLangCode()!=='ar');
+  btn.textContent = isPass ? (_en?'Hide':'إخفاء') : (_en?'Show':'إظهار');
   btn.blur();
 }
 function openList(type){
@@ -247,6 +296,17 @@ d.innerHTML = '<span>🌐</span><span>'+label+'</span>';
     });
   }
 }
+
+function salekCounterFor(place,acc){
+ var pi=place.querySelector('#phoneInput'),pc=place.querySelector('#phoneCounter');if(!pi||!pc)return;
+ var need=(acc&&acc.country&&acc.country.len)||10;
+ var v=(pi.value||'').replace(/\D/g,'');
+ var allowed=v.startsWith('0')?need+1:need;
+ if(v.length>allowed)v=v.slice(0,allowed);
+ pi.value=v;pi.maxLength=allowed;
+ pc.textContent=v.length+' / '+allowed;
+ pc.style.color=(v.length===allowed&&v.length>0)?'green':'red';
+}
 function selectCountry(c){
 if(window._pickTarget==='forgot'){
 window._pickTarget='main';
@@ -260,6 +320,21 @@ var fi=document.getElementById('forgotPhoneInput');
 fi.value=''; window.FORGOT_ACCOUNT.phone=''; fi.oninput(); fi.focus();
 closeList();
 return;
+}
+var place=window._pickPlace;window._pickPlace=null;
+if(place){
+ var acc=salekCopyAccount(place.parentNode&&place.parentNode.getAttribute&&place.parentNode.getAttribute('data-fingerprint')?place.parentNode:place);
+ acc.country=c;
+ var q=function(sel){return place.querySelector(sel);};
+ var nm2=getCountryName(c);
+ if(q('#codeFlag'))q('#codeFlag').textContent=c.flag||'';
+ if(q('#codeTxt'))q('#codeTxt').textContent=c.dial||'';
+ if(q('#codeName'))q('#codeName').textContent=nm2;
+ if(q('#A1-2'))q('#A1-2').textContent=nm2;
+ var pi=q('#phoneInput');if(pi){pi.value='';}
+ salekCounterFor(place,acc);
+ if(!document.querySelectorAll('[data-original="PHONE"]').length||place===document.querySelector('[data-original="PHONE"]'))SALEK_ACCOUNT.country=c;
+ closeList();return;
 }
 SALEK_ACCOUNT.country=c;
 updateHeader();
@@ -285,3 +360,47 @@ SALEK_DRAWINGS.CREATE_ACCOUNT=SALEK_DRAWINGS.NEWACC;
 SALEK_DRAWINGS.TERMS_CHECK=SALEK_DRAWINGS.TERMSCHK;
 SALEK_DRAWINGS.BUTTON=SALEK_DRAWINGS.ENTER;
 SALEK_DRAWINGS.R25_GUEST=SALEK_DRAWINGS.GUEST;
+// أصول A1 برقمها ومكانها وبصمة مكانها ومقاساتها - النسخة تحمل معلومات صاحبها بس
+var SALEK_A1_ORIGINALS={
+TOP:{num:'A1-1',place:'place-A1-1',fingerprint:'A1:A1-1:place-A1-1',height:28},
+LANG_BTN:{num:'B1',place:'place-B1',fingerprint:'A1:B1:place-B1',height:36},
+LOGO:{num:'A1-0',place:'place-A1-0',fingerprint:'A1:A1-0:place-A1-0',width:200,height:130},
+SHEET:{num:'A1-B1,B2,B3',place:'place-B1-B2-B3',fingerprint:'A1:A1-B1,B2,B3:place-B1-B2-B3',height:0},
+PHONE:{num:'A1-6',place:'place-A1-6',fingerprint:'A1:A1-6:place-A1-6',height:105,fieldHeight:54},
+PASSWORD:{num:'A1-7',place:'place-A1-7',fingerprint:'A1:A1-7:place-A1-7',height:78,fieldHeight:52},
+FORGOT_LINK:{num:'A1-9',place:'place-A1-9',fingerprint:'A1:A1-9:place-A1-9',height:24},
+CREATE_ACCOUNT:{num:'A1-10',place:'place-A1-10',fingerprint:'A1:A1-10:place-A1-10',height:24},
+TERMS_CHECK:{num:'A1-4,A1-5',place:'place-A1-4-A1-5',fingerprint:'A1:A1-4,A1-5:place-A1-4-A1-5',height:44},
+BUTTON:{num:'A1-11',place:'place-A1-11',fingerprint:'A1:A1-11:place-A1-11',height:44},
+R25_GUEST:{num:'A1-12',place:'place-A1-12',fingerprint:'A1:A1-12:place-A1-12',height:40},
+TERMSHEET:{num:'A1-4',place:'place-A1-4',fingerprint:'A1:A1-4:place-A1-4',height:0}
+};
+
+// اللغة المختارة تتعمم على كل الصفحات وترجع بيها، ومتتغيرش غير لو غيرتها بنفسك
+function salekApplyStoredLang(){try{var c=localStorage.getItem('salek_lang');if(!c)return;window.SALEK_ACCOUNT=window.SALEK_ACCOUNT||{};SALEK_ACCOUNT.lang=SALEK_ACCOUNT.lang||{};SALEK_ACCOUNT.lang.code=c;document.documentElement.lang=c;document.documentElement.dir=(c==='ar'||c==='ur')?'rtl':'ltr';if(typeof applyLang==='function')applyLang();else if(typeof tarjemKoll==='function')tarjemKoll();}catch(e){}}
+window.addEventListener('DOMContentLoaded',function(){setTimeout(salekApplyStoredLang,50);});
+window.addEventListener('pageshow',function(){setTimeout(salekApplyStoredLang,50);});
+
+SALEK_DRAWINGS.A2ADDRESS="<div class=\"A2_4_wrap\"><div class=\"A2_4_label\" data-i18n=\"auto\">العنوان</div><input class=\"A2_4\" id=\"A2_6\" data-num=\"A1-B3-01-A2-6\" type=\"text\"></div>";
+SALEK_DRAWINGS.A2MAP="<div id=\"A1-B3-01-A2-7\" data-num=\"A1-B3-01-A2-7\" style=\"position:relative;height:220px;margin:18px 16px 0;border-radius:12px;background:#132a40;border:1px solid #22c55e;overflow:hidden\"><div class=\"a2-map-canvas\" style=\"position:absolute;inset:0;z-index:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none\"></div><div style=\"position:absolute;top:50%;z-index:500;pointer-events:none;left:50%;transform:translate(-50%,-100%);font-size:40px\" class=\"a2-map-pin\">📍</div><div class=\"a2-map-coords\" style=\"position:absolute;bottom:36px;inset-inline-start:10px;z-index:1000;user-select:none;-webkit-user-select:none;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:6px;font-size:13px;direction:ltr\"></div><button type=\"button\" onclick=\"a2Gps(this)\" style=\"position:absolute;bottom:10px;inset-inline-end:10px;z-index:1000;background:#22c55e;color:#000;border:0;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer\">GPS</button></div>";
+SALEK_DRAWINGS.A2REGISTER="<button id=\"A1-B3-01-A2-8\" data-num=\"A1-B3-01-A2-8\" data-i18n=\"auto\" onclick=\"a2Register()\" style=\"display:block;width:200px;padding:10px 0;font-size:17px;font-weight:800;border-radius:10px;margin:18px auto 30px;background:#22c55e;color:#000;border:none;cursor:pointer\">تسجيل</button>";
+SALEK_DRAWINGS.SECURITY=SALEK_DRAWINGS.SECURITY_NUM;
+if(typeof window!=='undefined'&&!window.openTermsModal){window.A1_5_AGREE=false;window.A1_5_toggleAgree=function(){var c=document.getElementById('A1_5_Check');window.A1_5_AGREE=!!(c&&c.checked);};window.openTermsModal=function(){var t=document.getElementById('termsText');if(t){t.style.whiteSpace='pre-wrap';t.textContent=(typeof salekGetTerms==='function'?salekGetTerms():'');}var s=document.getElementById('termsSheet');if(s)s.classList.add('open');if(typeof tarjemKoll==='function')tarjemKoll();};}
+// أصول A2 برقمها ومكانها وبصمة مكانها ومقاساتها
+var SALEK_A2_ORIGINALS={
+A2HEAD:{num:'A1-B3-01-A2-1',place:'D20',fingerprint:'A2:A1-B3-01-A2-1:D20',height:56},
+A2BACK:{num:'A1-B3-01-A2-2',place:'D20',fingerprint:'A2:A1-B3-01-A2-2:D21',height:36},
+A2PHOTO:{num:'A1-B3-01-A2-3',place:'D22',fingerprint:'A2:A1-B3-01-A2-3:D22',width:110,height:140},
+A2NAME:{num:'A1-B3-01-A2-4',place:'D23',fingerprint:'A2:A1-B3-01-A2-4:D23',height:86,fieldHeight:54},
+PHONE:{num:'A1-6',place:'D24',fingerprint:'A2:A1-6:D24',height:105,fieldHeight:54},
+PASS:{num:'A1-7',place:'D25',fingerprint:'A2:A1-7:D25',height:78,fieldHeight:52},
+SECURITY:{num:'A1-B3-01-A2-5',place:'D26',fingerprint:'A2:A1-B3-01-A2-5:D26',height:78,fieldHeight:52},
+SECURITY_SHOW:{num:'A1-B3-01-A2-5-C1',place:'D26',fingerprint:'A2:A1-B3-01-A2-5-C1:D26',height:24},
+A2ADDRESS:{num:'A1-B3-01-A2-6',place:'D27',fingerprint:'A2:A1-B3-01-A2-6:D27',height:86,fieldHeight:54},
+A2MAP:{num:'A1-B3-01-A2-7',place:'D28',fingerprint:'A2:A1-B3-01-A2-7:D28',height:238},
+TERMS_CHECK:{num:'A1-5,A1-4',place:'D29-D30',fingerprint:'A2:A1-5,A1-4:D29-D30',height:44},
+A2REGISTER:{num:'A1-B3-01-A2-8',place:'D31',fingerprint:'A2:A1-B3-01-A2-8:D31',height:44}
+};
+
+SALEK_DRAWINGS.MSGBOX="<div id=\"salekMsgBox\" style=\"display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:10001;align-items:center;justify-content:center\"><div style=\"background:#0f2233;border:2px solid #22c55e;border-radius:16px;padding:24px 20px;width:84%;max-width:340px;box-sizing:border-box;text-align:center;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)\"><div id=\"salekMsgText\" style=\"font-size:18px;font-weight:700;line-height:1.8;margin-bottom:18px\"></div><button data-i18n=\"auto\" onclick=\"document.getElementById('salekMsgBox').style.display='none'\" style=\"width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;color:#000;font-size:17px;font-weight:800;cursor:pointer\">حسنًا</button></div></div>";
+function salekMsg(t){var b=document.getElementById('salekMsgBox');if(!b){var d=document.createElement('div');d.innerHTML=SALEK_DRAWINGS.MSGBOX;document.body.appendChild(d.firstChild);b=document.getElementById('salekMsgBox');}document.getElementById('salekMsgText').textContent=t;b.style.display='flex';if(typeof tarjemKoll==='function')tarjemKoll();}

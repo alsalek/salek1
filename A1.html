@@ -52,12 +52,12 @@ html, body{ touch-action: manipulation; overscroll-behavior: none; -webkit-text-
 <div id="place-A1-4" data-num="A1-4" data-original="TERMSHEET" data-fingerprint="A1:A1-4:place-A1-4"></div>
 <!-- أي شاشة جديدة - تنده على الملفين دول أول ما تفتح -->
 <link rel="stylesheet" href="COLORS.css">
-<script src="salek-originals.js"></script>
-<script src="salek-tarkeem.js"></script>
-<script src="salek-codes.js"></script>
-<script src="salek-lang.js"></script>
-<script src="salek-users.js"></script>
-<script src="salek-call.js"></script>
+<script src="salek-originals.js?v=20261223-3"></script>
+<script src="salek-tarkeem.js?v=20261223-3"></script>
+<script src="salek-codes.js?v=20261223-3"></script>
+<script src="salek-lang.js?v=20261223-3"></script>
+<script src="salek-users.js?v=20261223-3"></script>
+<script src="salek-call.js?v=20261223-3"></script>
 <style>
 #place-B1{position:absolute;top:2mm;left:2mm;}
 #place-A1-0{position:absolute;top:8mm;left:50%;transform:translateX(-50%);}
@@ -242,7 +242,7 @@ if(phone.length!==forgotAllowed(phone)){ showMsgBox('رقم الهاتف ناق�
 if(!salekFindUser(phone)){ showMsgBox('رقمك غير مسجل لدينا'); return; }
 FORGOT_PHONE=phone;
 window.FORGOT_ACCOUNT.phone=phone;
-showMsgBox('الرقم مسجل، نكمل الخطوة اللي بعدها');
+forgotStage99();
 }
 function guestLogin(){
   document.getElementById('guestTitle').textContent = (typeof tr === 'function' ? tr('guest_title', 'ضيف') : 'ضيف');

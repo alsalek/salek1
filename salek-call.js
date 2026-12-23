@@ -51,8 +51,11 @@ return SALEK_ORIGINALS[name];
 var SALEK_CALLS = [];
 var SALEK_CALL_COUNT = {};
 
+// SALEK_LANG_FIXED: اللغة المختارة ثابتة على التطبيق كله، متتغيرش غير بيد المستخدم
+try{var _sl=localStorage.getItem('salek_lang');if(_sl){window.SALEK_ACCOUNT=window.SALEK_ACCOUNT||{};SALEK_ACCOUNT.lang=SALEK_ACCOUNT.lang||{};if(!SALEK_ACCOUNT.lang.code)SALEK_ACCOUNT.lang.code=_sl;}}catch(e){}
 function getLang() {
   if (typeof SALEK_ACCOUNT !== "undefined" && SALEK_ACCOUNT.lang && SALEK_ACCOUNT.lang.code) return String(SALEK_ACCOUNT.lang.code).toLowerCase();
+  try{var _l=localStorage.getItem('salek_lang');if(_l)return String(_l).toLowerCase();}catch(e){}
   return "ar";
 }
 // استدعاء اصل - نسخة بنفس المواصفات
@@ -323,7 +326,7 @@ setInterval(function () {
 // من غير علامة data-i18n ومن غير قاموس - الكود يفضل عربي - الظاهر بس هو اللي يترجم
 (function(){
   var AR=/[\u0600-\u06FF]/, old=tarjemKoll;
-  function curLang(){try{if(typeof SALEK_ACCOUNT!=='undefined'&&SALEK_ACCOUNT.lang&&SALEK_ACCOUNT.lang.code)return String(SALEK_ACCOUNT.lang.code).toLowerCase().slice(0,2);}catch(e){}return 'ar';}
+  function curLang(){try{if(typeof SALEK_ACCOUNT!=='undefined'&&SALEK_ACCOUNT.lang&&SALEK_ACCOUNT.lang.code)return String(SALEK_ACCOUNT.lang.code).toLowerCase().slice(0,2);}catch(e){}try{var _l2=localStorage.getItem('salek_lang');if(_l2)return String(_l2).toLowerCase().slice(0,2);}catch(e){}return 'ar';}
   function skip(el){while(el&&el!==document.body){var t=(el.tagName||'').toUpperCase();if(t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA'||t==='NOSCRIPT')return true;if(el.getAttribute&&(el.hasAttribute('data-no-tr')||el.hasAttribute('data-country')))return true;if(el.isContentEditable)return true;el=el.parentElement;}return false;}
   function trText(node,lang){var cur=node.nodeValue||'';
     if(node.__a&&cur!==node.__a){node.__ar=null;node.__l=null;}
