@@ -20,7 +20,8 @@ function salekCollectRegistration(u){
   if(acc&&acc.lang&&acc.lang.code)u.lang=acc.lang.code;
   if(!u.lang){try{u.lang=salekStoreGet('salek_lang')||u.lang;}catch(e){}}
   var all={};
-  document.querySelectorAll('input,select,textarea').forEach(function(inp){
+  document.querySelectorAll('[data-field] input,[data-field] select,[data-field] textarea,#A2_4,#A2_3_file,#phoneInput,#A2_6,#A1_5_Check').forEach(function(inp){
+   if(inp.closest('[id^="termsSheet"]'))return;
    var key=inp.id||inp.name;if(!key)return;
    if(inp.type==='file'){var f=inp.files&&inp.files[0];all[key]=f?{file:f.name,size:f.size,type:f.type}:'';}
    else if(inp.type==='checkbox')all[key]=!!inp.checked;
