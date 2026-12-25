@@ -22,12 +22,12 @@ function salekCollectRegistration(u){
   var all={};
   document.querySelectorAll('[data-field] input,[data-field] select,[data-field] textarea,#A2_4,#A2_3_file,#phoneInput,#A2_6,#A1_5_Check').forEach(function(inp){
    if(inp.closest('[id^="termsSheet"]'))return;
-   var key=inp.id||inp.name;if(!key)return;
-   if(inp.type==='file'){var f=inp.files&&inp.files[0];all[key]=f?{file:f.name,size:f.size,type:f.type}:'';}
+   var wrapEl=inp.closest('[data-field]');var key=(wrapEl&&wrapEl.getAttribute('data-field'))||inp.id||inp.name;if(!key)return;
+   if(inp.type==='file'){var f=inp.files&&inp.files[0];all[key]=f?{file:f.name,size:f.size,type:f.type,data:(window.__salekFileData||{})[key]||''}:'';}
    else if(inp.type==='checkbox')all[key]=!!inp.checked;
    else all[key]=inp.value;
   });
-  u.registration=all;
+  u.registration=all;u.regType=document.title;
   u.termsAgreed=!!((document.getElementById('A1_5_Check')||{}).checked);
  }catch(e){}
  if(!u.ordersRequested)u.ordersRequested=[];
@@ -149,3 +149,55 @@ break;
 }
 }
 salekCaptureInvite();
+
+// كل صورة أو ملف فى التسجيل يتحفظ محتواه عندنا فى حساب صاحبه
+window.__salekFileData=window.__salekFileData||{};
+document.addEventListener('change',function(e){
+ var inp=e.target;if(!inp||inp.type!=='file'||!inp.files||!inp.files[0])return;
+ var w=inp.closest('[data-field]');var key=(w&&w.getAttribute('data-field'))||inp.id;if(!key)return;
+ var r=new FileReader();r.onload=function(){window.__salekFileData[key]=r.result;};r.readAsDataURL(inp.files[0]);
+},true);
+
+// بعد كل تسجيل: رسالة تم التسجيل تخرج ببيانات صاحبها كلها
+window.salekRegSummary=function(){
+ var u=window.__salekLastAccount||{};
+ function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+ var L={rest_type:'نوع المطعم',rest_type_other:'نوع المطعم مكتوب',shop_type:'نوع المحل',shop_type_other:'نوع المحل مكتوب',trade:'نوع الصنعة أو الشغل',trade_other:'النوع مكتوب',experience:'الخبرة',open_from:'وقت الفتح من',open_to:'وقت الإغلاق إلى',id_num:'رقم البطاقة',id_photo:'صورة البطاقة',reg_num:'رقم السجل التجارى',reg_photo:'صورة السجل التجارى',tax_num:'رقم البطاقة الضريبية',tax_photo:'صورة البطاقة الضريبية',health_num:'رقم شهادة الصحة',health_photo:'صورة شهادة الصحة',fish:'فيش وتشبيه',lic_num:'رقم رخصة السواقة',lic_photo:'صورة رخصة السواقة',veh_lic_num:'رقم رخصة السيارة',veh_lic_photo:'صورة رخصة السيارة',veh_type:'نوع السيارة',veh_model:'موديل السيارة ولونها',plate:'رقم اللوحة',veh_photo:'صورة السيارة'};
+ function label(k){
+  if(L[k])return L[k];
+  var m=k.match(/^branch_(\d+)_(.+)$/);
+  if(m){var b={photo:'صورة الفرع',name:'اسم الفرع',phone:'هاتف الفرع',address:'عنوان الفرع',coords:'مكان الفرع على الخريطة',open_from:'وقت فتح الفرع من',open_to:'وقت إغلاق الفرع إلى'};return 'فرع '+m[1]+': '+(b[m[2]]||m[2]);}
+  m=k.match(/^link_(\d+)(?:_(name|name_other))?$/);
+  if(m)return 'لينك '+m[1]+(m[2]==='name'?' اسم اللينك':m[2]==='name_other'?' اسم اللينك مكتوب':'');
+  return k;
+ }
+ function val(v){
+  if(v&&typeof v==='object')return esc(v.file||'');
+  if(v===true)return 'أيوه';if(v===false)return 'لا';
+  return esc(v);
+ }
+ var rows=[];
+ function row(k,v){if(v!==undefined&&v!==null&&String(v)!=='')rows.push('<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #eee;text-align:right"><span style="color:#555;font-weight:700">'+esc(k)+'</span><span style="font-weight:800;word-break:break-word">'+val(v)+'</span></div>');}
+ row('نوع التسجيل',u.regType||u.screen);
+ row('رقم الشاشة',u.screen);
+ row('الاسم',u.name);
+ row('رقم الهاتف',u.phone);
+ row('الدولة',u.country||u.countryCode);
+ row('كود الدولة',u.dial);
+ row('اللغة',u.lang);
+ row('العنوان',u.address);
+ var seen={};
+ [u.fields||{},u.registration||{}].forEach(function(o){
+  Object.keys(o).forEach(function(k){
+   if(seen[k])return;seen[k]=1;
+   if(['A2_4','phoneInput','A2_6','A1_5_Check'].indexOf(k)>=0)return;
+   if(k==='A2_3_file'){row('الصورة',o[k]);return;}
+   row(label(k),o[k]);
+  });
+ });
+ row('الموافقة على الشروط',u.termsAgreed);
+ row('لينك الدعوات',u.inviteLink);
+ row('الكود الشخصى',u.personalCode);
+ row('رقم رصيد التطبيق',u.balanceNo);
+ return '<div style="max-height:65vh;overflow-y:auto;text-align:right"><div style="font-size:22px;font-weight:900;text-align:center;margin-bottom:10px">تم التسجيل</div>'+rows.join('')+'</div>';
+};
