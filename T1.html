@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T1 - جدول الربط والفك</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#0d1b2a;color:#fff;padding:12px}
+.card{max-width:560px;margin:auto}
+h2{text-align:center;color:#2ee66b}
+label{display:block;color:#2ee66b;margin:14px 0 6px;font-weight:bold}
+select,input{width:100%;padding:14px;border-radius:12px;border:2px solid #2ee66b;font-size:16px;background:#fff;color:#000}
+button{width:100%;padding:15px;border:0;border-radius:12px;font-size:18px;font-weight:bold;margin-top:14px;cursor:pointer}
+#linkBtn{background:#12c94f;color:#fff}
+#clearBtn{background:#e02020;color:#fff}
+#fahmanaBtn{background:#123a5c;color:#2ee66b;border:2px solid #2ee66b}
+#msg{color:#ff4040;font-weight:bold;text-align:center;line-height:1.8;min-height:30px}
+#fahmana{display:none;color:#2ee66b;text-align:center;line-height:1.9;font-size:14px;border:1px solid #2ee66b;border-radius:12px;padding:12px;margin-top:10px}
+.tableBox{overflow:auto;max-height:55vh;border-radius:12px;margin-top:14px;background:#fff}
+table{width:900px;min-width:900px;border-collapse:collapse;color:#000;font-size:14px;text-align:center}
+th{background:#12c94f;color:#fff;padding:10px;position:sticky;top:0;z-index:2}
+td{border:1px solid #ccc;padding:9px}
+.linked{color:#0a0;font-weight:bold}
+.unlinked{color:#d00;font-weight:bold}
+.fak{background:#12c94f;color:#fff;padding:9px 16px;margin:0;font-size:14px;width:auto}
+.fak.red{background:#e02020}
+#seqBtn{background:#123a5c;color:#2ee66b;border:2px solid #2ee66b}
+.seqList{overflow:auto;max-height:40vh;background:#fff;border-radius:12px;margin-top:10px}
+.seqList button{background:#fff;color:#000;border-bottom:1px solid #ccc;border-radius:0;margin:0;padding:12px;font-size:15px}
+#seqOut{color:#2ee66b;text-align:center;line-height:2;margin-top:10px;font-weight:bold}
+.seqList button.sel{background:#12c94f;color:#fff}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>T1 - جدول الربط والفك</h2>
+
+<label>FROM - منين</label>
+<select id="fromSel"></select>
+
+<label>TO - إلى</label>
+<select id="toSel"></select>
+
+<label>FEIN - فين</label>
+<select id="feinSel">
+<option value="front">front - قدام</option>
+<option value="back">back - ورا</option>
+</select>
+<label>المرحلة</label>
+<select id="stageSel">
+<option value="none">لا قبل ولا بعد</option>
+<option value="before">قبل التسجيل</option>
+<option value="after">بعد التسجيل</option>
+</select>
+<button id="linkBtn" onclick="doLink()">link - ربط</button>
+<button id="clearBtn" onclick="clearTrial()">مسح التجربة</button>
+<button id="fahmanaBtn" onclick="toggleFahmana()">فهمنا - فتح</button>
+<button id="seqBtn" onclick="toggleSeq()">تسلسل - فتح</button>
+
+<div id="seqBox" style="display:none">
+<label>بحث عن شاشة</label>
+<input id="seqSearch" placeholder="اكتب رقم أو اسم" oninput="buildSeq()">
+<div class="seqList" id="seqList"></div>
+<div id="seqOut"></div>
+</div>
+
+<div id="fahmana">
+اللي يظهر هنا الشاشات بس<br>
+الزرار الأب يربط بس، ما يفكش<br>
+الفك والربط من زرار سطر كل ربط نفسه<br>
+مفيش أي شاشة لها 2 أبدًا، لا قدام ولا ورا<br>
+إلا الدخول قدامها 48 تسجيل و48 رئيسية<br>
+لو مربوطة بحاجة تانية الأداة هتمنع وتقولك مربوطة بإيه<br>
+ورا إلى لا شيء يعني البداية<br>
+وقدام إلى لا شيء يعني النهاية<br>
+مينفعش حاجة تبقى لا قدام ولا ورا<br>
+الدخول وراها لا شيء<br>
+ومحدش يرجع لها إلا بتسجيل خروج<br>
+مرحلتين: جديد من الدخول للتسجيل ثم رئيسيته<br>
+ومسجل من الدخول لرئيسيته على طول<br>
+كل تسجيل من الـ48 وراه الدخول وقدامه رئيسيته هو<br>رقم التسجيل في جدول الترقيم A1-B3 من 01 لحد 48<br>كل ربط جديد ياخد رقم مستدعى D ما يتكررش
+</div>
+
+<p id="msg"></p>
+
+<label>بحث في الجدول</label>
+<input id="search" placeholder="اكتب رقم أو اسم" oninput="render()">
+
+<div class="tableBox">
+<table>
+<thead>
+<tr>
+<th>مسلسل الربط</th><th>FROM</th><th>TO</th>
+<th>FEIN</th><th>الحالة</th><th>فك / ربط</th>
+</tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+</div>
+
+<script src="salek-tarkeem.js?v=20261224-1"></script>
+<script>
+var SCREENS=[];
+if(typeof SALEK_TABLE!=='undefined'){
+  SALEK_TABLE.forEach(function(x){
+    if(x.type==='شاشة'&&/^A\d+$/.test(x.screen)){
+      SCREENS.push({code:x.screen,b3:(x.seq&&x.seq.indexOf('A1-B3')===0?x.seq:''),name:String(x.name).replace(/^شاشة A\d+ /,'')});
+    }
+  });
+}
+var ROWS=JSON.parse(localStorage.getItem('salek_t1_rows')||'[]');
+var NEXT=ROWS.length?ROWS[ROWS.length-1].id+1:1;
+var NEXTR=parseInt(localStorage.getItem('salek_t1_r')||'0',10)+1;
+
+function toggleFahmana(){
+  var open=fahmana.style.display==='block';
+  fahmana.style.display=open?'none':'block';
+  fahmanaBtn.textContent=open?'فهمنا - فتح':'فهمنا - قفل';
+}
+function nameOf(code){
+  if(code==='NONE')return 'لا شيء';
+  for(var i=0;i<SCREENS.length;i++)
+    if(SCREENS[i].code===code)return SCREENS[i].name+' ('+code+(SCREENS[i].b3?' / '+SCREENS[i].b3:'')+')';
+  return code;
+}
+function num(code){return parseInt(code.replace('A',''),10);}
+function isReg(code){var n=num(code);return n>=2&&n<=96&&n%2===0;}
+function isHome(code){var n=num(code);return n>=3&&n<=97&&n%2===1;}
+function build(){
+  var h='';
+  SCREENS.forEach(function(s){
+    h+='<option value="'+s.code+'">'+s.name+' ('+s.code+')</option>';
+  });
+  fromSel.innerHTML=h;
+  toSel.innerHTML=h+'<option value="NONE">لا شيء</option>';
+}
+function ownerOf(code,seen){
+  if(code==='A1'||code==='NONE')return '';
+  if(isHome(code))return code;
+  if(isReg(code))return 'A'+(num(code)+1);
+  seen=seen||{};
+  if(seen[code])return '';
+  seen[code]=1;
+  var e=edges();
+  for(var i=0;i<e.length;i++){
+    if(e[i][1]===code){
+      var o=ownerOf(e[i][0],seen);
+      if(o)return o;
+    }
+  }
+  return '';
+}
+function allowed(from,to,fein,stage){
+  if(from===to)return 'مفيش شاشة تربط نفسها';
+    var o1=ownerOf(from),o2=ownerOf(to);
+  if(o1&&o2&&o1!==o2)
+    return 'دي شاشات نوعين مختلفين، ما يختلطوش';
+    if(fein==='front'&&to==='A1')
+    return 'مفيش أي شاشة قدامها الدخول';
+   if(isReg(from)&&fein==='back'&&stage==='after'&&to!=='NONE')
+    return 'بعد التسجيل ما يرجعش لا للتسجيل ولا للدخول، الخروج بس من رئيسيته';
+   if(isReg(from)&&fein==='back'&&stage==='before'&&to!=='A1')
+    return 'قبل التسجيل الرجوع للدخول بس'; 
+  if(from==='A1'&&fein==='back'&&to!=='NONE')
+    return 'الدخول وراها لا شيء بس';
+  if(from==='A1'&&fein==='front'){
+    if(to==='NONE')return 'الدخول قدامها 48 تسجيل و48 رئيسية';
+    return '';
+  }
+  if(isReg(from)){
+    if(fein==='front'&&num(to)!==num(from)+1)
+      return 'التسجيل قدامه رئيسيته بس';
+    return '';
+  }
+  if(isHome(from)&&fein==='back'&&to!=='NONE')
+    return 'أي رئيسية وراها لا شيء بس';
+  return '';
+}
+function doLink(){
+  var stage=stageSel.value;
+  var from=fromSel.value,to=toSel.value,fein=feinSel.value;
+  msg.textContent='';
+  var err=allowed(from,to,fein,stage);
+  if(err){msg.textContent=err;return;}
+  for(var i=0;i<ROWS.length;i++){
+    var r=ROWS[i];
+    if(r.state!=='linked')continue;
+    if(r.from===from&&r.to===to&&r.fein===fein&&(fein==='front'||(r.stage||'before')===stage)){
+      msg.textContent='دي مربوطة أصلًا، فكها من زرار سطرها الأول';return;
+    }
+    var oneOnly=!(from==='A1'&&fein==='front');
+    if(oneOnly&&r.from===from&&r.fein===fein&&(fein==='front'||(r.stage||'before')===stage)){
+      msg.textContent=nameOf(from)+' '+(fein==='front'?'قدام':'ورا')+
+      ' مربوطة بـ '+nameOf(r.to)+'، فكها من زرار سطرها الأول';return;
+    }
+  }
+  ROWS.push({id:NEXT++,r:'R'+(NEXTR++),from:from,to:to,fein:fein,stage:stage,state:'linked'});
+  localStorage.setItem('salek_t1_r',String(NEXTR-1));
+  save();render();
+}
+function toggleRow(id){
+  msg.textContent='';
+  var row=null;
+  ROWS.forEach(function(r){if(r.id===id)row=r;});
+  if(!row)return;
+  if(row.state==='linked'){row.state='unlinked';save();render();return;}
+  var err=allowed(row.from,row.to,row.fein,row.stage||'before');
+  if(err){msg.textContent=err;return;}
+  for(var i=0;i<ROWS.length;i++){
+    var r=ROWS[i];
+    if(r.id===id||r.state!=='linked')continue;
+    if(r.from===row.from&&r.to===row.to&&r.fein===row.fein&&(row.fein==='front'||(r.stage||'before')===(row.stage||'before'))){
+      msg.textContent='دي مربوطة أصلًا، فكها من زرار سطرها الأول';return;
+    }
+    var oneOnly=!(row.from==='A1'&&row.fein==='front');
+    if(oneOnly&&r.from===row.from&&r.fein===row.fein&&(row.fein==='front'||(r.stage||'before')===(row.stage||'before'))){
+      msg.textContent=nameOf(row.from)+' '+(row.fein==='front'?'قدام':'ورا')+
+      ' مربوطة بـ '+nameOf(r.to)+'، فكها من زرار سطرها الأول';return;
+    }
+  }
+  row.state='linked';
+  save();render();
+}
+function clearTrial(){ROWS=[];NEXT=1;save();render();msg.textContent='';}
+function save(){localStorage.setItem('salek_t1_rows',JSON.stringify(ROWS));}
+function render(){
+  var q=search.value.trim(),h='';
+  ROWS.forEach(function(r){
+    var line=r.id+' '+nameOf(r.from)+' '+nameOf(r.to)+' '+r.fein;
+    if(q&&line.indexOf(q)===-1)return;
+    h+='<tr><td>'+(r.r||('R'+r.id))+'</td><td>'+nameOf(r.from)+'</td><td>'+
+    nameOf(r.to)+'</td><td>'+(r.fein==='front'?'قدام':'ورا')+
+    '</td><td class="'+r.state+'">'+
+    (r.state==='linked'?'linked - مربوط':'unlinked - مفكوك')+
+    '</td><td><button class="fak'+(r.state==='linked'?'':' red')+'" onclick="toggleRow('+r.id+')">'+
+    (r.state==='linked'?'فك':'ربط')+'</button></td></tr>';
+  });
+  tbody.innerHTML=h||'<tr><td colspan="6">لسه مفيش ربط</td></tr>';
+}
+function syncStage(){
+  var need=isReg(fromSel.value)&&feinSel.value==='back';
+  stageSel.disabled=!need;
+  if(!need)stageSel.value='none';
+  else if(stageSel.value==='none')stageSel.value='before';
+}
+fromSel.onchange=syncStage;
+toSel.onchange=syncStage;
+feinSel.onchange=syncStage;
+build();syncStage();render();
+function toggleSeq(){
+  var open=seqBox.style.display==='block';
+  seqBox.style.display=open?'none':'block';
+  seqBtn.textContent=open?'تسلسل - فتح':'تسلسل - قفل';
+  if(!open)buildSeq();
+}
+function buildSeq(){
+  var q=seqSearch.value.trim(),h='';
+  SCREENS.forEach(function(s){
+    var t=s.name+' ('+s.code+')';
+    if(q&&t.indexOf(q)===-1)return;
+    h+='<button onclick="showSeq(\''+s.code+'\')">'+t+'</button>';
+  });
+  seqList.innerHTML=h||'<button>مفيش شاشة كده</button>';
+}
+function edges(){
+  var e=[];
+  ROWS.forEach(function(r){
+    if(r.state!=='linked'||r.to==='NONE')return;
+    if(r.fein==='front')e.push([r.from,r.to]);
+    else e.push([r.to,r.from]);
+  });
+  return e;
+}
+function pathsTo(target,path,e,out){
+  var before=e.filter(function(x){return x[1]===target;});
+  if(!before.length){out.push(path.slice());return;}
+  before.forEach(function(x){
+    if(path.indexOf(x[0])!==-1)return;
+    path.unshift(x[0]);
+    pathsTo(x[0],path,e,out);
+    path.shift();
+  });
+}
+function showSeq(code){
+  var btns=seqList.querySelectorAll('button');
+  btns.forEach(function(b){
+    b.classList.toggle('sel',
+      b.textContent.indexOf('('+code+')')!==-1);
+  });
+  var out=[];
+  pathsTo(code,[code],edges(),out);
+    if(code==='A1'){
+    seqOut.innerHTML=nameOf(code)+'<br>دي البداية، وراها لا شيء';
+    return;
+  }
+  if(code!=='A1'&&out.length===1&&out[0].length===1){
+    seqOut.innerHTML=nameOf(code)+'<br>لسه مش مربوطة';
+    return;
+  }
+  seqOut.innerHTML=out.map(function(p){
+    return p.map(nameOf).join('<br>↓<br>');
+  }).join('<hr>');
+}
+</script>
+</body>
+</html>
