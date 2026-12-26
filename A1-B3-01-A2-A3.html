@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الرئيسية</title>
+<style>
+body{margin:0;font-family:system-ui;background:#07182b;color:#fff}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px}
+header h1{font-size:20px;margin:0}
+.icon{background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
+.switch{width:52px;height:28px;border-radius:20px;border:0;background:#22c55e;position:relative}
+.switch::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.switch.off{background:#64748b}.switch.off::after{right:auto;left:3px}
+.offers{margin:10px;background:#f59e0b;color:#111;border-radius:24px;padding:16px;text-align:center;font-weight:800}
+h2{text-align:center;font-size:18px}
+.scroll{display:flex;gap:10px;overflow-x:auto;padding:12px;scrollbar-width:none}
+.scroll button{flex:0 0 auto;border:0;border-radius:24px;padding:14px 22px;font-size:17px;font-weight:800;background:#f59e0b;color:#111}
+.list{margin:10px;display:none}
+.list button{display:block;width:100%;margin:8px 0;border:0;border-radius:20px;padding:15px;font-size:17px;font-weight:700;background:#fff;color:#111;text-align:right}
+#floatBtn{position:fixed;left:16px;bottom:86px;z-index:99;width:58px;height:58px;border-radius:50%;border:0;background:#22c55e;color:#fff;font-size:26px;touch-action:none}
+#shareBox{position:fixed;left:16px;bottom:154px;z-index:99;background:#fff;color:#111;border-radius:18px;padding:14px;display:none;width:260px}
+#shareBox input{width:100%;box-sizing:border-box;padding:10px;margin:8px 0}
+#shareBox button{border:0;border-radius:16px;padding:11px 18px;font-weight:800;background:#f59e0b}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0b243d;display:flex;justify-content:space-around;padding:12px}
+</style></head><body>
+<header>
+<button class="switch" id="notif" aria-label="الإشعارات"></button>
+<h1>الرئيسية</h1>
+<button class="icon" id="bell">🔔</button>
+</header>
+<div class="offers" data-d="D59">عروضك الخاصة</div>
+<h2>اختار خدماتك</h2>
+<div class="scroll" id="scroll"></div>
+<div class="list" id="list"></div>
+<div class="offers" data-d="D80">العروض العامة</div>
+<div class="offers" data-d="D81" style="background:#fff">{اعلانك هنا معانا}</div>
+<h2>الخدمات القريبة منك</h2>
+<div class="scroll" data-d="D82" id="nearby"></div>
+<div class="offers" data-d="D83" style="background:#132a40;color:#fff">وصلت النهاية، طلباتك أوامر</div>
+<div id="bellPanel" style="display:none;margin:10px;background:#fff;color:#111;border-radius:18px;padding:14px">رسائل التحكم وعروض القريبين فى حدود 15 كيلو</div>
+<button id="floatBtn">↗</button>
+<div id="shareBox">
+<div><b>لينك فريقى</b></div>
+<input id="teamLink" readonly>
+<button id="copyBtn">نسخ</button>
+<button id="shareBtn">مشاركة</button>
+</div>
+<nav><button data-d="D84">👤<br>حسابى</button><button data-d="D84">🧾<br>طلباتى</button><button data-d="D84">🛒<br>السلة</button><button data-d="D84">🏠<br>الرئيسية</button></nav>
+<script>
+// A3 مستقلة: بياناتها لوحدها، لا تأثر ولا تتأثر
+const A3_KEY='SALEK_A3_ACCOUNT';
+let A3=JSON.parse(localStorage.getItem(A3_KEY)||'{}');
+if(!A3.teamCode){A3.teamCode='S'+Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem(A3_KEY,JSON.stringify(A3));}
+const buttons=['مطاعم','كافيهات','مطبخ','محلات','صيدليات','صنايعى','نقل','معدات','شراء','مغسلة','خدمات','مشاوير','جزار','ميكانيكي','عمالة'];
+const inside={
+'نقل':['نقل ثقيل','نقل خفيف','نقل عفش','نقل بضائع','نقل بصندوق','نقل ثلاجة'],
+'معدات':['معدات ثقيلة','سائق معدات','تباع معدات','جرار زراعي','ونش'],
+'شراء':['شراء سيارة','شراء عقار','شراء محصول','معروض للبيع'],
+'مغسلة':['غسيل وكي','مكوجي'],
+'خدمات':['خدمات نظافة','رعاية مسنين','مربية أطفال','جنايني','بواب','غفير'],
+'مشاوير':['توكتوك','تروسيكل','سائق خاص']};
+const scroll=document.getElementById('scroll'),list=document.getElementById('list');
+buttons.forEach(name=>{
+  const b=document.createElement('button');b.textContent=name;
+  b.onclick=()=>{
+    list.innerHTML='';
+    if(inside[name]){
+      inside[name].forEach(x=>{const i=document.createElement('button');i.textContent=x;list.appendChild(i);});
+      list.style.display='block';
+    }else list.style.display='none';
+  };
+  scroll.appendChild(b);
+});
+document.getElementById('notif').onclick=e=>e.currentTarget.classList.toggle('off');
+document.getElementById('bell').onclick=()=>{const p=document.getElementById('bellPanel');p.style.display=p.style.display==='block'?'none':'block';};
+buttons.forEach(name=>{const b=document.createElement('button');b.textContent=name;document.getElementById('nearby').appendChild(b);});
+let _cu={};try{_cu=JSON.parse(localStorage.getItem('salek_current_user')||'{}');}catch(e){}
+let _u=(typeof salekGetUsers==='function')?salekGetUsers().find(x=>x.accountKey&&x.accountKey===_cu.accountKey):null;
+const link=(_u&&_u.inviteLink)?_u.inviteLink:(location.origin+location.pathname.replace(/[^/]*$/,'')+'A1.html?team='+A3.teamCode);
+document.getElementById('teamLink').value=link;
+const box=document.getElementById('shareBox'),fb=document.getElementById('floatBtn');
+let moved=false,sx,sy,ox,oy;
+fb.addEventListener('pointerdown',e=>{moved=false;sx=e.clientX;sy=e.clientY;const r=fb.getBoundingClientRect();ox=r.left;oy=r.top;fb.setPointerCapture(e.pointerId);});
+fb.addEventListener('pointermove',e=>{if(sx===undefined)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(moved){fb.style.left=(ox+dx)+'px';fb.style.top=(oy+dy)+'px';fb.style.bottom='auto';}});
+fb.addEventListener('pointerup',()=>{sx=undefined;if(!moved)box.style.display=box.style.display==='block'?'none':'block';});
+document.getElementById('copyBtn').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(link);
+document.getElementById('shareBtn').onclick=()=>{if(navigator.share)navigator.share({url:link});};
+</script><script src="salek-users.js"></script><script src="salek-call.js"></script><script src="salek-originals.js"></script><script>["A3","A3_HEADER","A3_BELL","A3_NOTIF_SWITCH","A3_OFFERS","A3_SERVICES_TITLE","A3_SCROLL","A3_FLOAT_BTN","SHARE_BTN","COPY_BTN","A3_GENERAL_OFFERS","A3_AD_HERE","A3_NEARBY","A3_END","A3_NAV_BTN","A3_BELL_PANEL","A3_LIST_ITEM"].forEach(function(n){rabt(n,"A3","inside")});for(var i=0;i<15;i++)rabt("A3_SERVICE_BTN","A3_SCROLL","inside");</script></body></html>
