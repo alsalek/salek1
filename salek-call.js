@@ -293,12 +293,12 @@ function tarjemKoll() {
   try{var _st=localStorage.getItem('salek_lang');if((!lang||lang==='ar')&&_st&&_st!=='ar'&&window.__salekLangTouched!==1){/* اللغة المحفوظة لو الحساب لسه عربى */}}catch(e){}
   // عنوان الصفحة نفسه يترجم
   try{
-    if(!document.documentElement.getAttribute('data-ar-title')&&/[\u0600-\u06FF]/.test(document.title))
+    if(document.documentElement.getAttribute('data-ar-title')!==document.title.trim()&&/[\u0600-\u06FF]/.test(document.title))
       document.documentElement.setAttribute('data-ar-title',document.title.trim());
     var _at=document.documentElement.getAttribute('data-ar-title');
     if(_at){
       if(lang==='ar'){if(document.title!==_at)document.title=_at;}
-      else if(document.documentElement.__titleLang!==lang){document.documentElement.__titleLang=lang;
+      else if(document.documentElement.__titleLang!==lang||document.title===_at){document.documentElement.__titleLang=lang;
         tarjemAutoCore(_at,lang,function(t){if(t)document.title=t;});}
     }
   }catch(e){}
@@ -321,8 +321,21 @@ function tarjemKoll() {
         continue;
       }
       
+      if(el.__trAr!==arTxt){el.__trAr=arTxt;el.__trLang=null;}
       if(el.__trLang!==lang||(/[\u0600-\u06FF]/.test(el.textContent||'')&&Date.now()-(el.__trAt||0)>4000)){el.__trLang=lang;el.__trAt=Date.now();tarjemAuto(arTxt, lang, el);}
     }
+
+
+    // كلمة وجنبها حاجة زى نجمة Required: ترجم حتة الكلام نفسها
+    try{document.querySelectorAll('body *:not(script):not(style)').forEach(function(el){
+      if(!el.children.length)return;
+      for(var ni=0;ni<el.childNodes.length;ni++){var nd=el.childNodes[ni];
+        if(nd.nodeType!==3)continue;
+        if(!nd.__ar&&/[\u0600-\u06FF]/.test(nd.nodeValue))nd.__ar=nd.nodeValue.trim();
+        if(!nd.__ar)continue;
+        if(lang==='ar'){if(nd.nodeValue.trim()!==nd.__ar)nd.nodeValue=nd.__ar+' ';continue;}
+        if(nd.__lang!==lang){nd.__lang=lang;(function(n){tarjemAutoCore(n.__ar,lang,function(t){if(t)n.nodeValue=t+' ';});})(nd);}
+      }});}catch(e){}
 
     var ph = document.querySelectorAll('[data-i18n-placeholder]');
     for (var j = 0; j < ph.length; j++) {
