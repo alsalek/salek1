@@ -353,11 +353,11 @@ setInterval(function () {
       trAttr(els[j],'placeholder',lang);trAttr(els[j],'title',lang);trAttr(els[j],'aria-label',lang);trAttr(els[j],'alt',lang);
       var ty=(els[j].getAttribute('type')||'').toLowerCase();
       if(ty==='button'||ty==='submit'||ty==='reset')trAttr(els[j],'value',lang);}}
-  tarjemKoll=function(){var lang=old();try{scan(lang||curLang());}catch(e){}return lang;};
+  var _obs=null,_busy=false;tarjemKoll=function(){if(_busy)return curLang();_busy=true;if(_obs)_obs.disconnect();var lang;try{lang=old();scan(lang||curLang());}catch(e){}if(_obs&&document.body)_obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label','alt','value']});_busy=false;return lang;};
   var timer=null;
-  function soon(){if(timer)return;timer=setTimeout(function(){timer=null;try{tarjemKoll();}catch(e){}},30);}
+  function soon(){if(timer)return;timer=setTimeout(function(){timer=null;try{tarjemKoll();}catch(e){}},250);}
   function watch(){if(!document.body){setTimeout(watch,50);return;}
-    new MutationObserver(soon).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label','alt','value']});
+    _obs=new MutationObserver(soon);_obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label','alt','value']});
     soon();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
 })();

@@ -544,10 +544,6 @@ window.salekFileBtns=function(){
  document.querySelectorAll('input[type=file]:not([data-salek-file])').forEach(function(inp){
   inp.setAttribute('data-salek-file','1');inp.style.display='none';
   var holder=document.createElement('span');holder.innerHTML=SALEK_DRAWINGS.FILE_BTN;
-  var _maxD=0;document.querySelectorAll('[data-d]').forEach(function(e){var v=parseInt(String(e.getAttribute('data-d')).replace(/\D/g,''),10);if(v>_maxD)_maxD=v;});
-  window.__salekD=Math.max(window.__salekD||0,_maxD)+1;
-  holder.setAttribute('data-d','D'+window.__salekD);holder.setAttribute('data-letter','tR');holder.setAttribute('data-tarjem','tR'+window.__salekD);
-  holder.querySelectorAll('button,span').forEach(function(el){el.innerHTML=el.textContent.trim().split(/\s+/).map(function(w){return '<span data-i18n="auto" data-tword="1">'+w+'</span>';}).join(' ');});
   var b=holder.querySelector('button'),sp=holder.querySelector('span');
   b.onclick=function(){inp.click();};
   inp.addEventListener('change',function(){if(inp.files&&inp.files[0]){sp.removeAttribute('data-i18n');sp.removeAttribute('data-ar');sp.textContent=inp.files[0].name;}});
